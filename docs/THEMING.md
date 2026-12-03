@@ -1,6 +1,6 @@
 # Theming Architecture
 
-Hema defaults to a light theme and offers an OLED-friendly dark theme. The active choice is stored under `hema-user-theme` and represented by `data-theme` on the root `<html>` element.
+Hema defaults to a light theme and offers an OLED-friendly dark theme. The active theme is represented by `data-theme` on the root `<html>` element, and the choice is stored under `hema-user-theme` when local storage is writable.
 
 ## Zero-FOUC boot script
 
@@ -19,11 +19,11 @@ Running this before React mounts prevents a saved dark-theme user from seeing a 
 
 - The `useState` initializer reads `hema-user-theme` and maps `dark` to `true` and `light` to `false`.
 - Missing, invalid, or inaccessible storage defaults to the light theme.
-- A `useEffect` synchronizes `data-theme` and persists `dark` or `light` whenever `darkMode` changes.
+- A `useEffect` synchronizes `data-theme` and attempts to persist `dark` or `light` whenever `darkMode` changes. If storage is unavailable, the current page still changes theme but the choice does not persist across reloads.
 - `AppShell` passes `darkMode` and `setDarkMode` to [`Navbar.jsx`](../src/components/Navbar.jsx).
 - The navbar button toggles the boolean and updates its icon and accessible label between **Dark mode** and **Light mode**.
 
-The boot script and React initializer intentionally use the same storage key and fallback so hydration begins with the theme already shown by the document.
+The boot script and React initializer intentionally use the same storage key and fallback so the initial React render uses the theme already shown by the document.
 
 ## CSS design tokens
 
