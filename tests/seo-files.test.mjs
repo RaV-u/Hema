@@ -18,6 +18,14 @@ function canonicalOrigin() {
   return m[1];
 }
 
+test("social previews include image descriptions and the default locale", () => {
+  const html = readFileSync(read("index.html"), "utf8");
+  assert.match(html, /<meta\s+property="og:locale"\s+content="en_US"/);
+  for (const name of ['property="og:image:alt"', 'name="twitter:image:alt"']) {
+    assert.match(html, new RegExp(`<meta\\s+${name}\\s+content="[^"\\s][^"]*"`));
+  }
+});
+
 test("public/robots.txt allows crawlers and points to the sitemap on the canonical origin", () => {
   assert.ok(existsSync(read("public/robots.txt")), "public/robots.txt is missing");
   const robots = readFileSync(read("public/robots.txt"), "utf8");
