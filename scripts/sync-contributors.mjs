@@ -16,41 +16,49 @@ function isBot(user) {
   return false;
 }
 
+async function fetchAllPages(urlBase) {
+  const results = [];
+  for (let page = 1; page <= 20; page++) {
+    const sep = urlBase.includes('?') ? '&' : '?';
+    const res = await fetch(`${urlBase}${sep}per_page=100&page=${page}`, { headers });
+    if (!res.ok) break;
+    const data = await res.json();
+    if (!Array.isArray(data) || data.length === 0) break;
+    results.push(...data);
+    if (data.length < 100) break;
+  }
+  return results;
+}
+
 async function fetchAllContributors() {
   const map = new Map();
 
-  // 1. Fetch direct commit contributors
-  const contribRes = await fetch(`https://api.github.com/repos/${repo}/contributors?per_page=100`, { headers });
-  if (contribRes.ok) {
-    const contribs = await contribRes.json();
-    for (const c of contribs) {
-      if (isBot(c)) continue;
-      map.set(c.login.toLowerCase(), {
-        login: c.login,
-        id: c.id,
-        avatar_url: c.avatar_url || `https://github.com/${c.login}.png?size=128`,
-        html_url: c.html_url || `https://github.com/${c.login}`,
-        score: c.contributions || 1
-      });
-    }
+  // 1. Fetch all direct commit contributors (paginated)
+  const contribs = await fetchAllPages(`https://api.github.com/repos/${repo}/contributors`);
+  for (const c of contribs) {
+    if (isBot(c)) continue;
+    map.set(c.login.toLowerCase(), {
+      login: c.login,
+      id: c.id,
+      avatar_url: c.avatar_url || `https://github.com/${c.login}.png?size=128`,
+      html_url: c.html_url || `https://github.com/${c.login}`,
+      score: c.contributions || 1
+    });
   }
 
-  // 2. Fetch merged PR authors (catches newly merged PRs before GitHub /contributors cache updates)
-  const prsRes = await fetch(`https://api.github.com/repos/${repo}/pulls?state=closed&per_page=100`, { headers });
-  if (prsRes.ok) {
-    const prs = await prsRes.json();
-    for (const pr of prs) {
-      if (!pr.merged_at || isBot(pr.user)) continue;
-      const key = pr.user.login.toLowerCase();
-      if (!map.has(key)) {
-        map.set(key, {
-          login: pr.user.login,
-          id: pr.user.id,
-          avatar_url: pr.user.avatar_url || `https://github.com/${pr.user.login}.png?size=128`,
-          html_url: pr.user.html_url || `https://github.com/${pr.user.login}`,
-          score: 1
-        });
-      }
+  // 2. Fetch all merged PR authors (paginated; catches newly merged PRs before /contributors cache updates)
+  const prs = await fetchAllPages(`https://api.github.com/repos/${repo}/pulls?state=closed`);
+  for (const pr of prs) {
+    if (!pr.merged_at || isBot(pr.user)) continue;
+    const key = pr.user.login.toLowerCase();
+    if (!map.has(key)) {
+      map.set(key, {
+        login: pr.user.login,
+        id: pr.user.id,
+        avatar_url: pr.user.avatar_url || `https://github.com/${pr.user.login}.png?size=128`,
+        html_url: pr.user.html_url || `https://github.com/${pr.user.login}`,
+        score: 1
+      });
     }
   }
 

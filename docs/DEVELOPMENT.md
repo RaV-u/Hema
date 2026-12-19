@@ -36,6 +36,9 @@ Runs ESLint across all `.js` and `.jsx` files using the Flat Config system (`esl
 ### `npm run preview`
 Locally serves the production build from the `dist/` folder to test production behavior before deploying.
 
+### `npm run test:unit`
+Runs the Node.js built-in `node --test` unit and regression test suite across `src/utils/*.test.mjs` and `tests/*.test.mjs`.
+
 ---
 
 ## Code Quality & Style Guidelines
