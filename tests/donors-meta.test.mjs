@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildDonorsPageMeta } from "../src/utils/donorsMeta.js";
+import { buildDonorsPageMeta, donorsRobotsContent, applyRobotsMeta } from "../src/utils/donorsMeta.js";
 
 const DEFAULT_META = {
   title: "Find Blood Donors | HEMA - Blood Donor Finder",
@@ -111,7 +111,7 @@ test("includeCompatible describes donors compatible with the recipient group", (
 test("DonorsPage feeds the computed meta to useDocumentTitle", () => {
   const page = readFileSync(new URL("../src/pages/DonorsPage.jsx", import.meta.url), "utf8");
   assert.ok(
-    page.includes('import { buildDonorsPageMeta } from "../utils/donorsMeta";'),
+    page.includes('import { buildDonorsPageMeta, donorsRobotsContent, applyRobotsMeta } from "../utils/donorsMeta";'),
     "DonorsPage must import buildDonorsPageMeta",
   );
   assert.match(
@@ -130,4 +130,71 @@ test("DonorsPage feeds the computed meta to useDocumentTitle", () => {
     page.includes("useDocumentTitle(title, description)"),
     "DonorsPage must pass the computed title and description to useDocumentTitle",
   );
+});
+
+test("robots content is absent for default filters and noindex for any active URL filter", () => {
+  assert.equal(donorsRobotsContent(), null);
+  assert.equal(donorsRobotsContent({ selectedGroup: "All", cityQuery: "  " }), null);
+  for (const filters of [
+    { selectedGroup: "O-" },
+    { cityQuery: "Mumbai" },
+    { showAvailOnly: true },
+    { includeCompatible: true },
+    { selectedGroup: "A+", cityQuery: "Mumbai", showAvailOnly: true },
+  ]) {
+    assert.equal(donorsRobotsContent(filters), "noindex, follow");
+  }
+});
+
+function fakeDocument(existingContent) {
+  let tag = null;
+  const doc = {
+    querySelector: () => tag,
+    createElement() {
+      const attrs = new Map();
+      return {
+        getAttribute: (name) => attrs.get(name) ?? null,
+        setAttribute: (name, value) => attrs.set(name, value),
+        removeAttribute: (name) => attrs.delete(name),
+        remove: () => { tag = null; },
+      };
+    },
+    head: { appendChild: (node) => { tag = node; } },
+  };
+  if (existingContent !== undefined) {
+    tag = doc.createElement("meta");
+    tag.setAttribute("name", "robots");
+    if (existingContent !== null) tag.setAttribute("content", existingContent);
+  }
+  return doc;
+}
+
+test("robots tag is removed after an active filter clears or the route unmounts", () => {
+  const doc = fakeDocument();
+  const cleanup = applyRobotsMeta("noindex, follow", doc);
+  assert.equal(doc.querySelector().getAttribute("content"), "noindex, follow");
+  cleanup();
+  assert.equal(doc.querySelector(), null);
+  const secondCleanup = applyRobotsMeta("noindex, follow", doc);
+  secondCleanup();
+  assert.equal(doc.querySelector(), null);
+});
+
+test("robots cleanup restores an existing directive or an absent content attribute", () => {
+  for (const content of ["index, follow", null]) {
+    const doc = fakeDocument(content);
+    const original = doc.querySelector();
+    const cleanup = applyRobotsMeta("noindex, follow", doc);
+    assert.equal(doc.querySelector(), original);
+    assert.equal(original.getAttribute("content"), "noindex, follow");
+    cleanup();
+    assert.equal(doc.querySelector(), original);
+    assert.equal(original.getAttribute("content"), content);
+  }
+});
+
+test("DonorsPage applies robots meta only while filters are active", () => {
+  const page = readFileSync(new URL("../src/pages/DonorsPage.jsx", import.meta.url), "utf8");
+  assert.match(page, /donorsRobotsContent\(\{ selectedGroup, cityQuery, showAvailOnly, includeCompatible \}\)/);
+  assert.match(page, /if \(robotsContent === null\) return undefined;\s*return applyRobotsMeta\(robotsContent\);\s*\}, \[robotsContent\]\)/);
 });
