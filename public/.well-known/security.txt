@@ -1,0 +1,5 @@
+Contact: https://github.com/TheVicky1/Hema/blob/main/docs/SECURITY.md#reporting-a-vulnerability
+Policy: https://github.com/TheVicky1/Hema/blob/main/docs/SECURITY.md
+Preferred-Languages: en
+Canonical: https://myhema.vercel.app/.well-known/security.txt
+Expires: 2027-06-01T00:00:00Z
