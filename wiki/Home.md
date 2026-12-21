@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://hema-blood.vercel.app/">
+  <a href="https://myhema.vercel.app/">
     <img src="https://raw.githubusercontent.com/TheVicky1/Hema/main/public/hema-logo.png" alt="HEMA - Open Source Community Blood Donor Finder Logo" width="96" height="96" />
   </a>
   <h1>HEMA - Community Blood Donor Finder Wiki</h1>
@@ -8,7 +8,7 @@
     Production documentation for the open-source emergency blood donor discovery web application built with <strong>React 19</strong>, <strong>Vite 7</strong>, and <strong>React Router v7</strong>.
   </p>
   <p>
-    <a href="https://hema-blood.vercel.app/"><img src="https://img.shields.io/badge/LIVE-HEMA.VERCEL-E11D48?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App" height="26" /></a>
+    <a href="https://myhema.vercel.app/"><img src="https://img.shields.io/badge/LIVE-MYHEMA.VERCEL-E11D48?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App" height="26" /></a>
     <a href="https://github.com/TheVicky1/Hema/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/TheVicky1/Hema/ci.yml?branch=main&style=for-the-badge&logo=github&label=CI" alt="Continuous Integration" height="26" /></a>
     <a href="https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/TheVicky1/Hema/good%20first%20issue?style=for-the-badge&color=8B5CF6&label=ISSUES" alt="Good First Issues" height="26" /></a>
     <a href="https://github.com/TheVicky1/Hema/graphs/contributors"><img src="https://img.shields.io/github/contributors/TheVicky1/Hema?style=for-the-badge&color=EAB308&label=CONTRIBUTORS" alt="Contributors" height="26" /></a>
@@ -20,7 +20,7 @@
     <a href="https://lucide.dev"><img src="https://img.shields.io/badge/LUCIDE-ICONS-111827?style=for-the-badge&logo=lucide&logoColor=F56565" alt="Lucide Icons" height="26" /></a>
   </p>
   <p>
-    <a href="https://hema-blood.vercel.app/">Live Demo</a> &middot;
+    <a href="https://myhema.vercel.app/">Live Demo</a> &middot;
     <a href="11-Development">Quick Start</a> &middot;
     <a href="02-Features">Core Features</a> &middot;
     <a href="03-Architecture">Architecture</a> &middot;
