@@ -11,7 +11,7 @@
 
 <br />
 
-[![Live App](https://img.shields.io/badge/Live_App-hema--blood.vercel.app-E11D48.svg?style=for-the-badge&logo=vercel&logoColor=white&color=E11D48)](https://hema-blood.vercel.app)
+[![Live App](https://img.shields.io/badge/Live_App-myhema.vercel.app-E11D48.svg?style=for-the-badge&logo=vercel&logoColor=white&color=E11D48)](https://myhema.vercel.app)
 [![CI](https://github.com/TheVicky1/Hema/actions/workflows/ci.yml/badge.svg)](https://github.com/TheVicky1/Hema/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-E11D48.svg?style=for-the-badge)](LICENSE)
 [![Hacktoberfest 2026](https://img.shields.io/badge/Hacktoberfest-2026-ff79c6.svg?style=for-the-badge&logo=hacktoberfest&logoColor=white)](https://hacktoberfest.com/)
@@ -26,12 +26,12 @@
 
 <br />
 
-> 🌐 **Live Production Deployment**: Experience HEMA live in action at **[https://hema-blood.vercel.app](https://hema-blood.vercel.app)**  
+> 🌐 **Live Production Deployment**: Experience HEMA live in action at **[https://myhema.vercel.app](https://myhema.vercel.app)**  
 > 🩸 **Emergency Blood Network**: Real-time donor matching, live availability status, and one-click contact requests.
 
 <br />
 
-[Live Demo](https://hema-blood.vercel.app) · [About](#about) · [Quick Start](#quick-start) · [Core Features](#core-features) · [Architecture](#architecture) · [Documentation](#documentation) · [Contributing](#open-source--contributing) · [Hall of Fame](#contributors--community)
+[Live Demo](https://myhema.vercel.app) · [About](#about) · [Quick Start](#quick-start) · [Core Features](#core-features) · [Architecture](#architecture) · [Documentation](#documentation) · [Contributing](#open-source--contributing) · [Hall of Fame](#contributors--community)
 
 </div>
 
