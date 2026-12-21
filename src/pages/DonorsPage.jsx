@@ -16,7 +16,7 @@ import { compatibleHintFor, isCompatibleDonor } from "../utils/compatibility";
 import { isSearchFocusShortcut, isTypingTarget, handleSearchEscape } from "../utils/searchShortcut";
 import { countAvailableByGroup } from "../utils/donorCounts";
 import { buildDonorsPageSchema, injectJsonLd } from "../utils/structuredData";
-import { buildDonorsPageMeta } from "../utils/donorsMeta";
+import { buildDonorsPageMeta, donorsRobotsContent, applyRobotsMeta } from "../utils/donorsMeta";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
@@ -201,6 +201,11 @@ export default function DonorsPage() {
 
   const { title, description } = buildDonorsPageMeta({ selectedGroup, cityQuery, showAvailOnly, includeCompatible });
   useDocumentTitle(title, description);
+  const robotsContent = donorsRobotsContent({ selectedGroup, cityQuery, showAvailOnly, includeCompatible });
+  useEffect(() => {
+    if (robotsContent === null) return undefined;
+    return applyRobotsMeta(robotsContent);
+  }, [robotsContent]);
   useCanonicalUrl("/donors");
   // SearchResultsPage structured data for the donor directory (issue #285).
   useEffect(() => injectJsonLd(buildDonorsPageSchema(), "hema-donors-page"), []);
