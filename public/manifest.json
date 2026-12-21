@@ -2,13 +2,19 @@
   "name": "Hema - Blood Donor Network",
   "short_name": "Hema",
   "description": "Find blood donors and learn how to donate with Hema.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "categories": ["health", "medical"],
+  "shortcuts": [
+    { "name": "Find Blood Donors", "url": "/donors" },
+    { "name": "Become a Donor", "url": "/become-donor" }
+  ],
   "background_color": "#0C0C0C",
   "theme_color": "#E11D48",
   "icons": [
-    { "src": "/hema-logo.png", "sizes": "256x256", "type": "image/png" },
-    { "src": "/hema-logo.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "/hema-logo.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "/hema-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
