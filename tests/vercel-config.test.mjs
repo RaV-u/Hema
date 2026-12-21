@@ -79,3 +79,17 @@ test("robots.txt and sitemap.xml have cache and security headers", () => {
     );
   }
 });
+
+test("all routes use baseline security headers", () => {
+  const block = headerBlock(loadConfig(), "/(.*)");
+  assert.ok(block);
+  assert.equal(headerValue(block, "X-Content-Type-Options"), "nosniff");
+  assert.equal(headerValue(block, "X-Frame-Options"), "DENY");
+  assert.equal(headerValue(block, "Referrer-Policy"), "strict-origin-when-cross-origin");
+});
+
+test("security.txt is served as plain text", () => {
+  const block = headerBlock(loadConfig(), "/.well-known/security.txt");
+  assert.ok(block);
+  assert.equal(headerValue(block, "Content-Type"), "text/plain; charset=utf-8");
+});
