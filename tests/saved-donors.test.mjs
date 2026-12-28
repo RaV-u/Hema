@@ -211,6 +211,8 @@ const flushTasks = () => new Promise((resolve) => setTimeout(resolve, 50));
 // Mounts a fresh app against the given localStorage; returns the container.
 async function mount(storage, { fetchImpl = async () => ({ ok: true, status: 200, json: async () => users }), onContext } = {}) {
   globalThis.localStorage = storage;
+  // Keep each scenario's simulated fetch independent of earlier tests.
+  globalThis.sessionStorage = makeStorage();
   globalThis.fetch = fetchImpl;
   const container = fakeDocument.createElement("div");
   const reactRoot = createRoot(container);
