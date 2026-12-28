@@ -41,3 +41,31 @@ export function buildDonorsPageMeta(filters = {}) {
     description: `Find ${descriptionSubject} on HEMA.`,
   };
 }
+
+export function donorsRobotsContent(filters = {}) {
+  const { selectedGroup, cityQuery, showAvailOnly, includeCompatible } = filters ?? {};
+  const group = typeof selectedGroup === "string" ? selectedGroup.trim().toLowerCase() : "";
+  const city = typeof cityQuery === "string" ? cityQuery.trim() : "";
+  return (group !== "" && group !== "all") || city !== "" || showAvailOnly || includeCompatible
+    ? "noindex, follow"
+    : null;
+}
+
+// Restore the original tag (including an absent content attribute) when the
+// route or filter state changes. Only remove a tag that this call created.
+export function applyRobotsMeta(content, doc = document) {
+  const previous = doc.querySelector('meta[name="robots"]');
+  const previousContent = previous?.getAttribute("content") ?? null;
+  const meta = previous ?? doc.createElement("meta");
+  if (!previous) {
+    meta.setAttribute("name", "robots");
+    doc.head.appendChild(meta);
+  }
+  meta.setAttribute("content", content);
+
+  return () => {
+    if (!previous) meta.remove();
+    else if (previousContent === null) meta.removeAttribute("content");
+    else meta.setAttribute("content", previousContent);
+  };
+}

@@ -37,6 +37,28 @@ test("public/robots.txt allows crawlers and points to the sitemap on the canonic
   );
 });
 
+test("public/opensearch.xml searches donors by city and is linked in index.html", () => {
+  assert.ok(existsSync(read("public/opensearch.xml")), "public/opensearch.xml is missing");
+  const xml = readFileSync(read("public/opensearch.xml"), "utf8");
+  const origin = canonicalOrigin();
+  assert.match(xml, /<OpenSearchDescription xmlns="http:\/\/a9\.com\/-\/spec\/opensearch\/1\.1\/">/);
+  assert.match(xml, /<ShortName>HEMA<\/ShortName>/);
+  assert.match(xml, /<Description>[^<]+<\/Description>/);
+  assert.match(xml, /<InputEncoding>UTF-8<\/InputEncoding>/);
+  assert.ok(xml.includes(`>${origin}/hema-logo.png</Image>`), "Image does not use the canonical origin");
+  assert.ok(
+    xml.includes(`template="${origin}/donors?city={searchTerms}"`),
+    "Url template does not search donors on the canonical origin"
+  );
+
+  const html = readFileSync(read("index.html"), "utf8");
+  const link = html.match(/<link\s+rel="search"[^>]*>/)?.[0];
+  assert.ok(link, "index.html has no search link");
+  assert.match(link, /type="application\/opensearchdescription\+xml"/);
+  assert.match(link, /title="HEMA Blood Donor Search"/);
+  assert.match(link, /href="\/opensearch\.xml"/);
+});
+
 test("index.html includes resource hints for the donor data origin", () => {
   const html = readFileSync(read("index.html"), "utf8");
   const context = readFileSync(read("src/context/DonorContext.jsx"), "utf8");
@@ -67,6 +89,19 @@ test("public/sitemap.xml lists every public route on the canonical origin", () =
   }
 });
 
+test("security.txt provides the disclosure policy and valid required fields", () => {
+  const file = readFileSync(read("public/.well-known/security.txt"), "utf8");
+  const fields = file.trim().split(/\r?\n/).map((line) => line.split(/: (.*)/s).slice(0, 2));
+  assert.equal(new Set(fields.map(([key]) => key)).size, fields.length);
+  const values = Object.fromEntries(fields);
+  assert.match(values.Contact, /^https:\/\/github\.com\/TheVicky1\/Hema\/blob\/main\/docs\/SECURITY\.md#reporting-a-vulnerability$/);
+  assert.equal(values.Policy, "https://github.com/TheVicky1/Hema/blob/main/docs/SECURITY.md");
+  assert.equal(values["Preferred-Languages"], "en");
+  assert.equal(new URL(values.Canonical).pathname, "/.well-known/security.txt");
+  assert.equal(new URL(values.Canonical).protocol, "https:");
+  assert.match(values.Expires, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  assert.ok(Number.isFinite(Date.parse(values.Expires)));
+});
 test("Inter loads without a render-blocking stylesheet and has a no-script fallback", () => {
   const html = readFileSync(read("index.html"), "utf8");
   const fontUrl = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap";

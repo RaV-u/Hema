@@ -13,9 +13,8 @@
 
 [![Live App](https://img.shields.io/badge/Live_App-hema--blood.vercel.app-E11D48.svg?style=for-the-badge&logo=vercel&logoColor=white&color=E11D48)](https://hema-blood.vercel.app)
 [![CI](https://github.com/TheVicky1/Hema/actions/workflows/ci.yml/badge.svg)](https://github.com/TheVicky1/Hema/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-E11D48.svg?style=for-the-badge)](LICENSE)
 [![Hacktoberfest 2026](https://img.shields.io/badge/Hacktoberfest-2026-ff79c6.svg?style=for-the-badge&logo=hacktoberfest&logoColor=white)](https://hacktoberfest.com/)
-[![Good First Issues](https://img.shields.io/github/issues/TheVicky1/Hema/good%20first%20issue?style=for-the-badge&color=7057ff&label=Good%20First%20Issues)](https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[![Good First Issues](https://img.shields.io/github/issues/TheVicky1/Hema/good%20first+issue?style=for-the-badge&color=7057ff&label=Good%20First%20Issues)](https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 [![First Timers Only](https://img.shields.io/badge/First--Timers--Only-Friendly-7057ff.svg?style=for-the-badge)](https://www.firsttimersonly.com/)
 [![Up For Grabs](https://img.shields.io/badge/Up--For--Grabs-Listed-00b0ff.svg?style=for-the-badge)](https://up-for-grabs.net/)
 [![Contributions Welcome](https://img.shields.io/badge/Contributions-Welcome-0e8a16.svg?style=for-the-badge)](docs/CONTRIBUTING.md)
@@ -27,11 +26,11 @@
 <br />
 
 > 🌐 **Live Production Deployment**: Experience HEMA live in action at **[https://hema-blood.vercel.app](https://hema-blood.vercel.app)**  
-> 🩸 **Emergency Blood Network**: Real-time donor matching, live availability status, and one-click contact requests.
+> 🩸 **Emergency Blood Network**: Real-time donor matching, blood compatibility intelligence, offline-ready PWA shell, and one-click emergency coordination.
 
 <br />
 
-[Live Demo](https://hema-blood.vercel.app) · [About](#about) · [Quick Start](#quick-start) · [Core Features](#core-features) · [Architecture](#architecture) · [Documentation](#documentation) · [Contributing](#open-source--contributing) · [Hall of Fame](#contributors--community)
+[Live Demo](https://hema-blood.vercel.app) · [About](#about) · [Quick Start](#quick-start) · [Core Features](#core-features) · [System & Architecture](#system--architecture-diagrams) · [Project Structure](#project-structure) · [CI/CD & Testing](#cicd--quality-gates) · [Documentation](#documentation) · [Contributors](#contributors--community)
 
 </div>
 
@@ -45,15 +44,15 @@ Every two seconds, an individual somewhere in the world requires an urgent blood
 
 **Blood cannot be manufactured. Human connection is the only cure.**
 
-**HEMA** is an open-source, community-driven **Blood Donor Platform** built with **React 19**, **Vite 7**, **React Router v7**, and **Lucide React** to bridge the critical gap between blood donors and patients facing medical emergencies. Rather than functioning as a passive contact spreadsheet, HEMA delivers an active, real-time coordination system unifying instant blood type filtering, verified location searching, live donor availability status, accessible profile inspections, and friction-free donor requests.
+**HEMA** is an open-source, community-driven **Blood Donor Platform** built with **React 19**, **Vite 7**, **React Router v7**, and **Lucide React** to bridge the critical gap between blood donors and patients facing medical emergencies. Rather than functioning as a passive contact spreadsheet, HEMA delivers an active, accessible, offline-capable coordination system unifying instant blood type filtering, compatibility matching, verified city search, live donor availability, and friction-free emergency requests.
 
 ### Foundational Principles
 
 1. **Zero-Friction Emergency Dispatch**: Blood requests are dispatched with a single click without forcing patients or families through mandatory account registrations, paywalls, or complex forms.
 2. **Temporal Availability**: Real-time availability badges differentiate between active volunteers ready to donate today and off-duty donors who recently completed a donation cycle.
-3. **Privacy-First Data Architecture**: Donor contact credentials remain protected and are only exchanged during an active, confirmed donation coordination workflow.
-4. **Minimalist Executive Aesthetic**: An ultra-clean interface pairing a rich crimson brand palette with fluid wave atmospheric backgrounds and WCAG AA accessible contrast.
-5. **Open Source & Beginner Friendly**: Designed as a welcoming hub for first-time open-source contributors with modular single-file components, zero-database local setup, and fast-track PR reviews.
+3. **Privacy-First Data Architecture**: Donor contact credentials remain protected behind the active request workflow and are excluded from public cards and social share payloads.
+4. **WCAG 2.1 AA Accessibility & Minimalist Aesthetic**: Pure crisp white (`#FFFFFF`) and deep OLED Obsidian (`#0C0C0C`) themes, keyboard-first navigation (`/`, `Ctrl+K`, `Escape`, focus traps), and `prefers-reduced-motion` support.
+5. **Open Source & Beginner Friendly**: Modular components, zero-database local setup, Node built-in unit tests (`node --test`), and fast-track PR reviews.
 
 ---
 
@@ -83,32 +82,28 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173) in your browser to access HEMA.
 
-### Validation & Quality Gates
-
-Run the verification suite prior to committing changes:
-
-```bash
-# Run ESLint quality audit
-npm run lint
-
-# Run production build compilation
-npm run build
-
-# Run local production preview server
-npm run preview
-```
-
 ### Available npm Scripts
-
-The following npm scripts are available to simplify development and validation:
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Starts the Vite development server at `http://localhost:5173` with hot module replacement (HMR). |
-| `npm run build` | Compiles and bundles the application for production in the `dist/` directory. |
-| `npm run lint` | Runs ESLint to identify code quality issues and potential errors. |
-| `npm run preview` | Starts a local server to preview the production build. Run `npm run build` first. |
-| `npm run test:unit` | Runs the Node.js built-in `node --test` unit and regression test suite. |
+| `npm run dev` | Starts the Vite 7 development server at `http://localhost:5173` with Hot Module Replacement (HMR). |
+| `npm run build` | Compiles and bundles the application for production in `dist/`, generating `dist/offline-assets.js` for the PWA service worker. |
+| `npm run lint` | Runs ESLint 9 across all `.js` and `.jsx` files using `eslint.config.js`. |
+| `npm run preview` | Starts a local server to preview the production build in `dist/`. Run `npm run build` first. |
+| `npm run test:unit` | Runs the Node.js built-in `node --test` suite across `src/utils/*.test.mjs` and `tests/*.test.mjs`. |
+
+### Pre-PR Verification Suite
+
+Run all local CI checks before opening a pull request:
+
+```bash
+node scratch/secret-scan.mjs
+node scratch/check-links.mjs
+node scratch/check-dependency-health.mjs
+npm run test:unit
+npm run lint
+npm run build
+```
 
 ---
 
@@ -116,100 +111,87 @@ The following npm scripts are available to simplify development and validation:
   <h2>Core Features</h2>
 </div>
 
-HEMA is composed of 12 integrated systems operating under a cohesive, responsive interface:
+HEMA unifies **16+ integrated capabilities** across donor discovery, accessibility, SEO, PWA resilience, and performance:
 
 | System | Capabilities | Status |
+| :--- | :--- | :---: |
+| **Command Navigation & i18n** | 72px centered header, active underline, live available-donor counter pill, mobile drawer with `Escape` close & scroll lock, route chunk prefetching on hover/focus, and `en`/`hi`/`es` locale switcher syncing `<html lang>`. | ✔ Production |
+| **Live Donor Directory** | Multi-criteria filtering by blood group pills (with live per-group counts), debounced city search (`useDebounce`), top-city quick chips, `/` & `Ctrl+K`/`Cmd+K` shortcuts, removable active filter chips, and `Sort By` comparator. | ✔ Production |
+| **Compatibility Intelligence** | `Include Compatible` donor toggle with live compatibility hint, plus interactive `CompatibilityModal` showing donor/recipient rules and direct `Find Compatible Donors` CTA. | ✔ Production |
+| **Memoized Donor Cards** | `React.memo` cards with initials avatars, `New` badge for session-registered donors, accessible blood-group & city labels, Quick-Copy summary, Bookmark shortlist toggle, and Web Share API (WhatsApp / X fallback). | ✔ Production |
+| **Saved & Requested Shortlists** | `localStorage`-backed Saved shortlist (`Clear Saved` button + toast), `Requested Only` filter, `Undo Request`, and one-click `Copy Request List` summary for hospital coordinators. | ✔ Production |
+| **Accessible Modals & Print** | `DonorModal` and `CompatibilityModal` with `role="dialog"`, `aria-modal="true"`, `Tab`/`Shift+Tab` focus trap, `Escape` dismiss, body scroll lock, focus restoration, and `@media print` donor summary stylesheet. | ✔ Production |
+| **Donor Registration** | Self-contained `BecomeDonorPage` form with `validateDonorForm`, `aria-invalid`/`aria-describedby`, focus-first-invalid-field, `Reset Form` action, and instant `DonorContext` directory injection. | ✔ Production |
+| **Eligibility & FAQ Walkthrough** | 4-criteria `EligibilityCheck` widget with 90-day **Next Eligible Donation Date** estimator, 5-step donation timeline, `EmergencyBanner`, and single-open + `Expand All`/`Collapse All` FAQ accordion. | ✔ Production |
+| **PWA & Offline Shell** | `public/manifest.json`, `public/sw.js`, and Vite `hema-offline-assets` plugin caching static shell chunks while keeping live donor API data out of Cache Storage. | ✔ Production |
+| **SEO & Structured Data** | Per-route `<title>`, `description`, `og:*`, `twitter:*`, `canonical`, filter-aware `DonorsPage` meta, `robots.txt`, `sitemap.xml` (`<lastmod>`), `404` `noindex`, and JSON-LD (`WebApplication`, `WebSite` `SearchAction`, `Organization`, `SearchResultsPage`, `WebPage`, `FAQPage`). | ✔ Production |
+| **Resilience & Feedback** | `ErrorBoundary`, lazy-route `RouteErrorBoundary`, `AbortController` fetch + `Retry` state, `ToastContainer` (pause on hover/focus + reduced-motion), Web Audio chime & `navigator.vibrate` feedback, and zero-CLS `SkeletonCard`s. | ✔ Production |
+| **Dual Theme & CSS Containment** | Light (`#FFFFFF`) and OLED Dark (`#0C0C0C`) themes, `WaveBackground` orbs with `contain: layout style`, and `content-visibility: auto` on off-screen donor cards and FAQ items. | ✔ Production |
+
+---
+
+<div align="center">
+  <h2>System & Architecture Diagrams</h2>
+</div>
+
+### 1. System Architecture Diagram
+
+```mermaid
+flowchart TD
+    User["User / Patient / Donor"] --> Browser["Browser (React 19 + Vite 7 SPA)"]
+    Browser --> SW["Service Worker (public/sw.js + offline-assets.js)"]
+    Browser --> Router["React Router v7 (App.jsx + React.lazy + RouteErrorBoundary)"]
+
+    Router --> Pages["Page Modules (src/pages/)"]
+    Pages --> Home["HomePage (WebSite JSON-LD + StatsBar)"]
+    Pages --> Donors["DonorsPage (Filters + URL Sync + SearchResultsPage JSON-LD)"]
+    Pages --> Become["BecomeDonorPage (Validation + WebPage JSON-LD)"]
+    Pages --> How["HowItWorksPage (EligibilityCheck + FAQPage JSON-LD)"]
+    Pages --> About["AboutPage (Organization JSON-LD)"]
+    Pages --> NotFound["NotFoundPage (404 + noindex)"]
+
+    Pages --> Context["DonorContext (src/context/DonorContext.jsx)"]
+    Context --> Storage["Browser Storage (localStorage / sessionStorage)"]
+    Context --> API["Mock Donor API (jsonplaceholder.typicode.com/users)"]
+    Context --> ToastBus["Toast Event Bus (src/utils/toast.js)"]
+    Pages --> Prefetch["Route Prefetcher (src/utils/routePrefetch.js)"]
+    Browser --> Vercel["Vercel Edge (vercel.json SPA Rewrites + Immutable Cache)"]
+```
+
+### 2. Component & State Data-Flow Diagram
+
+```mermaid
+flowchart LR
+    API["JSONPlaceholder /users"] -->|"fetch + AbortController"| Provider["DonorProvider"]
+    LS["localStorage (hema-saved-donors)"] <-->|"try/catch sync"| Provider
+    Provider -->|"memoized context + refs"| DonorsPage["DonorsPage"]
+    Provider -->|"addDonor()"| BecomeDonor["BecomeDonorPage"]
+    DonorsPage -->|"URL ?group=&city=&avail="| URLSync["useSearchParams"]
+    DonorsPage -->|"150ms useDebounce"| Filter["Filter + Sort + Compatibility Pipeline"]
+    Filter -->|"stable props"| Card["React.memo(DonorCard)"]
+    Card -->|"onViewDetails"| Modal["DonorModal (Focus Trap + Print + Share)"]
+    Card -->|"onRequest / onCancel"| Provider
+    Provider -->|"chime + toast"| Toast["ToastContainer"]
+```
+
+### 3. Feature Implementation Matrix
+
+| Feature | Primary Source | Unit / Regression Tests |
 | :--- | :--- | :--- |
-| **Command Navigation** | 72px vertically centered header, sleek active underline indicator, theme switch, live counter pill, and responsive mobile drawer. | Available |
-| **Atmospheric Wave Canvas** | Floating radial crimson ambient orbs, curved SVG boundary waves, and 32px fixed dot-grid canvas texture. | Available |
-| **Live Donor Directory** | Real-time multi-criteria filtering by blood group pills (A+, A-, B+, B-, AB+, AB-, O+, O-), city search, clear search button, and availability. | Available |
-| **Interactive Donor Cards** | Initials avatar badges, blood group pills, city tags, live availability status, and quick request action buttons. | Available |
-| **Accessible Donor Modal** | Spring-animated dialog with keyboard Escape dismiss, backdrop click close, body scroll-lock, and detailed donor contact credentials. | Available |
-| **Live Network Statistics** | Real-time metric strip showcasing total registered donors, available lifesavers, and unique blood group coverage. | Available |
-| **Instant Request Dispatch** | One-click emergency contact notification with optimistic state updates and persistent request history tracking. | Available |
-| **Donor Registration Workflow** | Self-contained donor registration form with client-side field validation, instant error feedback, and donation benefits column. | Available |
-| **Process Walkthrough** | 5-step detailed timeline from initial search to hospital coordination, accompanied by an interactive FAQ accordion. | Available |
-| **Toast Notification Bus** | Global auto-dismissing toast notifications for request confirmations, registration success, and system alerts. | Available |
-| **Dual Theme System** | Pure white light theme and deep OLED dark theme (`#0C0C0C`) with automatic transition smoothing. | Available |
-| **Shimmer Skeleton Loading** | Layout-stable shimmer skeleton cards preventing Cumulative Layout Shift (CLS) during asynchronous data fetching. | Available |
-
----
-
-<div align="center">
-  <h2>Visual Identity & Design Philosophy</h2>
-</div>
-
-HEMA features a distinctive visual language designed for clarity, reassurance, and emergency focus:
-
-- **Canvas Foundation**: Pure crisp white (`#FFFFFF`) in light mode and deep OLED Obsidian (`#0C0C0C`, `#161616`) in dark mode eliminating visual fatigue.
-- **Rich Crimson Primary**: Brand crimson (`#E11D48`) paired with gentle translucent tinted surfaces (`rgba(225, 29, 72, 0.08)`).
-- **Atmospheric Wave Background**: Soft radial gradient orbs animated with fluid, hardware-accelerated keyframe drifts.
-- **Delicate Dot-Grid Texture**: Fixed 32px radial dot matrix on the body canvas providing depth without interface clutter.
-- **Custom Scalable SVG Emblem**: Blood drop silhouette, white medical cross, and cupped hand contour rendered with pristine vector geometry.
-
-> For complete guidelines, typography scales, and token values, see the [Design System Specification](docs/DESIGN_SYSTEM.md).
-
-<div align="center">
-  <h2>Feature Implementation Matrix</h2>
-</div>
-
-Where each capability lives in the codebase, for contributors diving in:
-
-| Feature | Primary Component | Capability | Status |
-| :--- | :--- | :--- | :---: |
-| **Dual Theme Engine** | [`src/App.jsx`](src/App.jsx) | Instant Light & OLED Dark theme (`#0C0C0C`) with transition smoothing | ✔ Production |
-| **Atmospheric Waves** | [`src/components/WaveBackground.jsx`](src/components/WaveBackground.jsx) | Hardware-accelerated radial orbs and curved SVG boundary waves | ✔ Production |
-| **Donor Directory** | [`src/pages/DonorsPage.jsx`](src/pages/DonorsPage.jsx) | Reactive blood group, city, and availability filter pipeline | ✔ Production |
-| **Donor State** | [`src/context/DonorContext.jsx`](src/context/DonorContext.jsx) | Fetching, request lifecycle, and saved-donor persistence | ✔ Production |
-| **Profile Modal** | [`src/components/DonorModal.jsx`](src/components/DonorModal.jsx) | Accessible inspection with Escape dismiss and scroll lock | ✔ Production |
-| **Toast Event Bus** | [`src/utils/toast.js`](src/utils/toast.js) | Decoupled auto-dismissing notification queue | ✔ Production |
-| **Live Stats** | [`src/components/StatsBar.jsx`](src/components/StatsBar.jsx) | Count-up metrics for donors, availability, and blood group coverage | ✔ Production |
-| **Registration** | [`src/pages/BecomeDonorPage.jsx`](src/pages/BecomeDonorPage.jsx) | Validated donor registration with eligibility check | ✔ Production |
-| **Zero-CLS Skeletons** | [`src/components/SkeletonCard.jsx`](src/components/SkeletonCard.jsx) | Layout-stable shimmer placeholders during async fetches | ✔ Production |
-| **Command Navigation** | [`src/components/Navbar.jsx`](src/components/Navbar.jsx) | 72px header, theme switch, live pill, and mobile drawer | ✔ Production |
-
----
-
-<div align="center">
-  <h2>Architecture</h2>
-</div>
-
-HEMA enforces a clean, modular component architecture:
-
-```
-+-------------------------------------------------------------+
-|                Client Layer (React 19 / UI)                 |
-|  - 72px Centered Navbar     - Atmospheric Wave Canvas       |
-|  - Active Underline Nav     - Responsive Mobile Drawer      |
-+-------------------------------------------------------------+
-                               |
-                    React Router DOM (v7)
-                               |
-+-------------------------------------------------------------+
-|               Page Modules (src/pages/)                     |
-|  - HomePage                 - DonorsPage (Filter Directory) |
-|  - BecomeDonorPage          - HowItWorksPage (FAQ Accordion)|
-|  - AboutPage (Story/Values) - NotFoundPage (404 Fallback)   |
-+-------------------------------------------------------------+
-                               |
-                    Context & State Layer
-                               |
-+-------------------------------------------------------------+
-|              State Management (src/context/)                |
-|  - DonorProvider Context    - Optimistic Request Actions    |
-|  - Filter & Search State    - Session Request Persistence   |
-+-------------------------------------------------------------+
-                               |
-                    Mock Data & API Services
-                               |
-+-------------------------------------------------------------+
-|               Data Layer (JSONPlaceholder / Mock)           |
-|  - Augmented Donor Profiles - Blood Group Compatibility     |
-|  - City Geolocation Mapping - Availability Status Generator |
-+-------------------------------------------------------------+
-```
-
-> For deep architectural details, see the [Architecture Guide](docs/ARCHITECTURE.md).
+| **App Shell, Lazy Routes & Theme** | [`src/App.jsx`](src/App.jsx) | [`tests/app-route-lazy.test.mjs`](tests/app-route-lazy.test.mjs) |
+| **Donor State & Shortlist Persistence** | [`src/context/DonorContext.jsx`](src/context/DonorContext.jsx) | [`tests/donor-context.test.mjs`](tests/donor-context.test.mjs), [`tests/saved-donors.test.mjs`](tests/saved-donors.test.mjs) |
+| **Donor Directory & Filters** | [`src/pages/DonorsPage.jsx`](src/pages/DonorsPage.jsx) | [`src/utils/donors-filter.test.mjs`](src/utils/donors-filter.test.mjs), [`tests/donors-active-filter-chips.test.mjs`](tests/donors-active-filter-chips.test.mjs), [`tests/donors-sort-selector.test.mjs`](tests/donors-sort-selector.test.mjs) |
+| **Filter-Aware Meta & Canonical URL** | [`src/utils/donorsMeta.js`](src/utils/donorsMeta.js), [`src/hooks/useCanonicalUrl.js`](src/hooks/useCanonicalUrl.js) | [`tests/donors-meta.test.mjs`](tests/donors-meta.test.mjs), [`tests/canonical-url.test.mjs`](tests/canonical-url.test.mjs) |
+| **Social Meta & Document Title** | [`src/hooks/useDocumentTitle.js`](src/hooks/useDocumentTitle.js) | [`tests/document-title-social.test.mjs`](tests/document-title-social.test.mjs) |
+| **Schema.org JSON-LD** | [`src/utils/structuredData.js`](src/utils/structuredData.js), [`src/utils/faqSchema.js`](src/utils/faqSchema.js) | [`tests/structured-data.test.mjs`](tests/structured-data.test.mjs), [`tests/faq-schema.test.mjs`](tests/faq-schema.test.mjs) |
+| **Blood Compatibility & Hints** | [`src/utils/compatibility.js`](src/utils/compatibility.js), [`src/components/CompatibilityModal.jsx`](src/components/CompatibilityModal.jsx) | [`tests/compatibility-rules.test.mjs`](tests/compatibility-rules.test.mjs), [`tests/compatible-hint.test.mjs`](tests/compatible-hint.test.mjs), [`tests/compatibility-modal-a11y.test.mjs`](tests/compatibility-modal-a11y.test.mjs) |
+| **Donor Card & Web Share** | [`src/components/DonorCard.jsx`](src/components/DonorCard.jsx), [`src/utils/shareBloodRequest.js`](src/utils/shareBloodRequest.js) | [`tests/donor-card-accessibility.test.mjs`](tests/donor-card-accessibility.test.mjs), [`tests/share-blood-request.test.mjs`](tests/share-blood-request.test.mjs) |
+| **Registration & Reset Form** | [`src/pages/BecomeDonorPage.jsx`](src/pages/BecomeDonorPage.jsx), [`src/utils/donorValidation.js`](src/utils/donorValidation.js) | [`tests/donor-validation.test.mjs`](tests/donor-validation.test.mjs), [`tests/become-donor-reset.test.mjs`](tests/become-donor-reset.test.mjs) |
+| **Eligibility & FAQ Accordion** | [`src/components/EligibilityCheck.jsx`](src/components/EligibilityCheck.jsx), [`src/utils/faqToggles.js`](src/utils/faqToggles.js) | [`tests/eligibility-check.test.mjs`](tests/eligibility-check.test.mjs), [`tests/eligibility-next-date.test.mjs`](tests/eligibility-next-date.test.mjs), [`tests/faq-single-open.test.mjs`](tests/faq-single-open.test.mjs) |
+| **i18n & Route Prefetching** | [`src/utils/translations.js`](src/utils/translations.js), [`src/utils/routePrefetch.js`](src/utils/routePrefetch.js) | [`src/utils/translations.test.mjs`](src/utils/translations.test.mjs), [`tests/route-prefetch.test.mjs`](tests/route-prefetch.test.mjs) |
+| **Search Shortcuts & Debounce** | [`src/utils/searchShortcut.js`](src/utils/searchShortcut.js), [`src/hooks/useDebounce.js`](src/hooks/useDebounce.js) | [`tests/search-shortcut-helpers.test.mjs`](tests/search-shortcut-helpers.test.mjs), [`tests/donors-search-shortcut.test.mjs`](tests/donors-search-shortcut.test.mjs), [`tests/use-debounce.test.mjs`](tests/use-debounce.test.mjs) |
+| **CSS Containment & Print** | [`src/App.css`](src/App.css) | [`tests/css-containment.test.mjs`](tests/css-containment.test.mjs) |
+| **SEO Files & Vercel Config** | [`vercel.json`](vercel.json), [`public/sitemap.xml`](public/sitemap.xml), [`public/robots.txt`](public/robots.txt) | [`tests/vercel-config.test.mjs`](tests/vercel-config.test.mjs), [`tests/seo-files.test.mjs`](tests/seo-files.test.mjs) |
 
 ---
 
@@ -219,59 +201,72 @@ HEMA enforces a clean, modular component architecture:
 
 ```text
 Hema/
-├── .github/                   # Workflows (CI pipeline), issue templates, Dependabot config
-│   ├── ISSUE_TEMPLATE/        # Standard bug report and feature request templates
-│   └── workflows/ci.yml       # Automated GitHub Actions build validation
-├── docs/                      # Comprehensive technical documentation & runbooks
-│   ├── ARCHITECTURE.md        # Technical architecture and data flow
-│   ├── CONTRIBUTING-BEGINNERS.md # Step-by-step zero-to-PR guide
-│   ├── CONTRIBUTING.md        # Contributor guidelines and workflow
-│   ├── DESIGN_SYSTEM.md       # Color tokens, typography, and styling guide
-│   ├── DEVELOPMENT.md         # Local setup and development commands
-│   ├── FAQ.md                 # Frequently asked questions
-│   ├── GIT_WORKFLOW.md        # Git standards and Conventional Commits
-│   ├── ROADMAP.md             # Phased engineering roadmap
-│   ├── SECURITY.md            # Security policy and vulnerability reporting
-│   └── TROUBLESHOOTING.md     # Solutions for common local setup and build issues
-├── public/                    # Static assets (hema-logo.*, manifest.json, sw.js, robots.txt, sitemap.xml)
-├── scripts/                   # Maintenance scripts (sync-contributors.mjs, check-seo-jsonld.mjs)
+├── .github/
+│   ├── ISSUE_TEMPLATE/             # bug_report.md, feature_request.md
+│   ├── workflows/
+│   │   ├── ci.yml                  # Secret scan, link audit, unit tests, ESLint, Vite build
+│   │   ├── dependency-audit.yml    # Lockfile health + weekly npm audit
+│   │   ├── sync-contributors.yml   # Automated contributor gallery sync
+│   │   └── welcome-contributor.yml # Automated welcome comment for first-time PRs
+│   ├── CODEOWNERS                  # Repository ownership (@TheVicky1)
+│   ├── PULL_REQUEST_TEMPLATE.md    # Standard PR checklist
+│   └── dependabot.yml              # Grouped weekly npm & monthly GitHub Actions updates
+├── docs/                           # Technical guides, policies & runbooks (22 documents)
+├── public/
+│   ├── hema-logo.png               # Raster emblem (256x256, apple-touch-icon & OG image)
+│   ├── hema-logo.svg               # Scalable vector emblem & favicon
+│   ├── manifest.json               # PWA web app manifest
+│   ├── robots.txt                  # Search crawler directives
+│   ├── sitemap.xml                 # Canonical route sitemap with <lastmod> dates
+│   └── sw.js                       # Service worker for offline shell caching
+├── scripts/
+│   ├── check-seo-jsonld.mjs        # JSON-LD validation utility
+│   ├── print-stylesheet.test.mjs   # Print stylesheet check
+│   └── sync-contributors.mjs       # Paginated GitHub contributor & PR author sync
 ├── src/
-│   ├── assets/                # Static vector assets
-│   ├── components/            # Reusable UI component library
-│   │   ├── DonorCard.jsx      # Individual donor display card with action buttons
-│   │   ├── DonorModal.jsx     # Accessible profile inspection modal dialog
-│   │   ├── Footer.jsx         # 4-column responsive footer navigation
-│   │   ├── HemaLogo.jsx       # Scalable SVG brand logo with blood drop and cross
-│   │   ├── Navbar.jsx         # 72px vertically centered header with active underline
-│   │   ├── ScrollToTop.jsx    # Route transition window scroll restoration
-│   │   ├── SkeletonCard.jsx   # Shimmer loading placeholder card
-│   │   ├── StatsBar.jsx       # 3-column live network metrics display
-│   │   ├── ToastContainer.jsx # Global notification toast system
-│   │   └── WaveBackground.jsx # Atmospheric floating wave orbs and curved boundaries
-│   ├── context/
-│   │   ├── context.js         # React Context declaration
-│   │   ├── DonorContext.jsx   # Global donor state provider and dispatch actions
-│   │   └── useDonors.js       # Custom context consumption hook
-│   ├── pages/
-│   │   ├── AboutPage.jsx      # Organization mission, vision, and core values
-│   │   ├── BecomeDonorPage.jsx# Donor registration form with client-side validation
-│   │   ├── DonorsPage.jsx     # Full donor directory with real-time filters
-│   │   ├── HomePage.jsx       # Hero, urgency banner, how-it-works preview, CTA
-│   │   ├── HowItWorksPage.jsx # 5-step process timeline and FAQ accordion
-│   │   └── NotFoundPage.jsx   # 404 error screen with home navigation link
-│   ├── utils/
-│   │   └── toast.js           # Decoupled toast notification event emitter
-│   ├── App.css                # Component styles, animations, responsive media queries
-│   ├── App.jsx                # React Router root configuration
-│   ├── index.css              # Design tokens, color palette, typography, CSS reset
-│   └── main.jsx               # React 19 application mount point
-├── wiki/                      # 24-chapter GitHub Wiki documentation suite
-├── CONTRIBUTORS.md            # Contributors Hall of Fame
-├── index.html                 # HTML shell with Inter font preloading
-├── package.json               # Dependencies and build scripts
-├── vercel.json                # Vercel SPA routing rewrites
-└── vite.config.js             # Vite 7 build configuration
+│   ├── assets/                     # Static assets
+│   ├── components/                 # BackToTop, CompatibilityModal, DonorCard, DonorModal,
+│   │                               # EligibilityCheck, EmergencyBanner, ErrorBoundary, Footer,
+│   │                               # HemaLogo, Navbar, ScrollToTop, SkeletonCard, StatsBar,
+│   │                               # ToastContainer, WaveBackground
+│   ├── context/                    # context.js, DonorContext.jsx, useDonors.js
+│   ├── hooks/                      # useCanonicalUrl.js, useDebounce.js, useDocumentTitle.js
+│   ├── pages/                      # HomePage, DonorsPage, BecomeDonorPage, HowItWorksPage,
+│   │                               # AboutPage, NotFoundPage
+│   ├── utils/                      # compatibility, donorCounts, donorsMeta, donorValidation,
+│   │                               # faqSchema, faqToggles, feedback, requestedSummary,
+│   │                               # routePrefetch, searchShortcut, shareBloodRequest,
+│   │                               # structuredData, toast, topCities, translations (+ *.test.mjs)
+│   ├── App.css                     # Component styles, print stylesheet, containment & animations
+│   ├── App.jsx                     # Router shell, lazy routes, Suspense, RouteErrorBoundary, theme
+│   ├── index.css                   # Design tokens (Light & OLED Dark), typography, CSS reset
+│   └── main.jsx                    # React 19 mount point & production service worker registration
+├── tests/                          # 33 Node built-in unit & regression test suites
+├── wiki/                           # 24-chapter GitHub Wiki documentation suite + Home/_Sidebar/_Footer
+├── CONTRIBUTORS.md                 # Contributors Hall of Fame & recognition tiers
+├── eslint.config.js                # ESLint 9 flat configuration
+├── index.html                      # HTML shell, social meta, JSON-LD, theme boot script, fonts
+├── package.json                    # Dependencies and npm scripts
+├── vercel.json                     # SPA rewrites, immutable /assets/ caching, SEO file headers
+└── vite.config.js                  # Vite 7 config + hema-offline-assets PWA manifest plugin
 ```
+
+---
+
+<div align="center">
+  <h2>CI/CD & Quality Gates</h2>
+</div>
+
+Every push and pull request targeting `main` is automatically validated by [`ci.yml`](.github/workflows/ci.yml) on **Node.js 20.x**:
+
+1. **Clean Install** (`npm ci`)
+2. **Zero-Secret Scan** (`node scratch/secret-scan.mjs`)
+3. **Markdown Relative Link Audit** (`node scratch/check-links.mjs`)
+4. **Unit & Regression Tests** (`npm run test:unit` — Node built-in `node --test`)
+5. **ESLint Code Quality** (`npm run lint`)
+6. **Vite Production Build** (`npm run build`)
+
+In addition, [`dependency-audit.yml`](.github/workflows/dependency-audit.yml) verifies lockfile synchronization and runs weekly `npm audit --audit-level=high` checks.
 
 ---
 
@@ -279,13 +274,14 @@ Hema/
   <h2>Technology Stack</h2>
 </div>
 
-- **Frontend Library**: [React 19](https://react.dev/) (Hooks, Context, Modern Concurrent Mode)
-- **Build Tool**: [Vite 7](https://vitejs.dev/) (Lightning-fast HMR and optimized Rollup bundling)
-- **Routing**: [React Router DOM v7](https://reactrouter.com/) (Declarative Client-Side Routing)
-- **Icons**: [Lucide React](https://lucide.dev/) (Clean, consistent SVG iconography)
-- **Typography**: [Inter](https://fonts.google.com/specimen/Inter) (Variable font for maximum legibility)
+- **Frontend Library**: [React 19](https://react.dev/) (Hooks, Context, `React.memo`, `React.lazy`, `Suspense`)
+- **Build Tool**: [Vite 7](https://vitejs.dev/) (HMR, Rollup chunking, custom PWA `offline-assets.js` bundle plugin)
+- **Routing**: [React Router DOM v7](https://reactrouter.com/) (Declarative client-side routing & URL query sync)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Typography**: [Inter](https://fonts.google.com/specimen/Inter)
 - **Styling**: Native CSS Design Tokens with custom properties (zero CSS-in-JS runtime overhead)
-- **Code Quality**: [ESLint 9](https://eslint.org/) with React Hooks & React Refresh plugins
+- **Testing & Quality**: Node.js built-in `node --test` + `esbuild`, [ESLint 9](https://eslint.org/) Flat Config
+- **Hosting**: [Vercel](https://vercel.com/) with SPA rewrites and immutable asset caching (`vercel.json`)
 
 ---
 
@@ -293,7 +289,7 @@ Hema/
   <h2>Documentation</h2>
 </div>
 
-Comprehensive technical specifications, guides, and system documentation are maintained in [`docs/`](docs/) and our [GitHub Wiki](https://github.com/TheVicky1/Hema/wiki):
+Comprehensive technical specifications, guides, and runbooks are maintained in [`docs/`](docs/) and our [GitHub Wiki](https://github.com/TheVicky1/Hema/wiki):
 
 | Document | Purpose |
 | :--- | :--- |
@@ -301,12 +297,14 @@ Comprehensive technical specifications, guides, and system documentation are mai
 | 🚀 [**Beginner's Contribution Guide**](docs/CONTRIBUTING-BEGINNERS.md) | Step-by-step zero-to-PR walkthrough for newcomers |
 | 🏗️ [**Architecture Guide**](docs/ARCHITECTURE.md) | React component tree, state patterns, and data flow |
 | 🎨 [**Design System**](docs/DESIGN_SYSTEM.md) | Crimson color palette, wave background specs, and tokens |
-| 💻 [**Developer Guide**](docs/DEVELOPMENT.md) | Local environment setup and development commands |
+| ♿ [**Accessibility Guide**](docs/ACCESSIBILITY.md) | WCAG 2.1 AA checklists, focus management, and reduced motion |
+| 💻 [**Developer Guide**](docs/DEVELOPMENT.md) | Local environment setup and npm scripts |
 | 🌿 [**Git Workflow**](docs/GIT_WORKFLOW.md) | Conventional Commits, branch hygiene, and safety rules |
-| 🗺️ [**Product Roadmap**](docs/ROADMAP.md) | Verified implementation status and future planned milestones |
+| 🚦 [**CI Pipeline**](docs/CI_PIPELINE.md) | Automated quality gates and local pre-PR verification |
+| 🗺️ [**Product Roadmap**](docs/ROADMAP.md) | Verified implementation status and future milestones |
 | 🔧 [**Troubleshooting**](docs/TROUBLESHOOTING.md) | Practical fixes for common setup, build, and Git roadblocks |
 | ❓ [**Frequently Asked Questions**](docs/FAQ.md) | Common development and contribution questions |
-| 🔒 [**Security Policy**](docs/SECURITY.md) | Responsible disclosure of security vulnerabilities |
+| 🔒 [**Security Policy**](docs/SECURITY.md) | Responsible disclosure and client-side data hygiene checklist |
 | 📚 [**HEMA Documentation Wiki**](https://github.com/TheVicky1/Hema/wiki) | Exhaustive 24-chapter technical, domain, and operational wiki |
 
 ---
@@ -317,12 +315,11 @@ Comprehensive technical specifications, guides, and system documentation are mai
 
 HEMA is free, open-source humanitarian software built by developers who believe that no life should be lost because a blood donor could not be located in time. We actively welcome contributions from developers, designers, writers, and students of all experience levels!
 
-### 🌱 Quick Links for Contributors:
-- 📖 [**Contributing Guide**](docs/CONTRIBUTING.md) - Comprehensive workflow, branching, and PR policies
-- 🚀 [**Beginner's Contribution Guide**](docs/CONTRIBUTING-BEGINNERS.md) - Step-by-step zero-to-PR walkthrough
-- 🎯 [**Curated Good First Issues**](https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) - Self-contained, validated micro-tasks (5-20 min)
-- 🔧 [**Troubleshooting Guide**](docs/TROUBLESHOOTING.md) - Solutions for common local setup and build issues
-- 💬 [**Community Discussions**](https://github.com/TheVicky1/Hema/discussions) - Feature ideas, Q&A, and community collaboration
+- 📖 [**Contributing Guide**](docs/CONTRIBUTING.md) — Workflow, branching, and PR policies
+- 🚀 [**Beginner's Contribution Guide**](docs/CONTRIBUTING-BEGINNERS.md) — Step-by-step zero-to-PR walkthrough
+- 🎯 [**Curated Good First Issues**](https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — Self-contained micro-tasks
+- 🔧 [**Troubleshooting Guide**](docs/TROUBLESHOOTING.md) — Solutions for common local setup and build issues
+- 💬 [**Community Discussions**](https://github.com/TheVicky1/Hema/discussions) — Feature ideas, Q&A, and collaboration
 
 ---
 
@@ -528,14 +525,6 @@ HEMA is built with care by an open-source community dedicated to saving lives th
 👉 [**View all contributors on GitHub**](https://github.com/TheVicky1/Hema/graphs/contributors) • [**Contributors Hall of Fame**](CONTRIBUTORS.md)
 
 </div>
-
----
-
-<div align="center">
-  <h2>License</h2>
-</div>
-
-HEMA is open-source software licensed under the [MIT License](LICENSE).
 
 ---
 

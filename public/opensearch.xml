@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>HEMA</ShortName>
+  <Description>Search blood donors by city on HEMA</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="256" height="256" type="image/png">https://hema-blood.vercel.app/hema-logo.png</Image>
+  <Url type="text/html" method="get" template="https://hema-blood.vercel.app/donors?city={searchTerms}" />
+</OpenSearchDescription>
