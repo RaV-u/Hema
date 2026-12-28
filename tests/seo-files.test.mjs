@@ -125,3 +125,13 @@ test("Inter loads without a render-blocking stylesheet and has a no-script fallb
   assert.equal(fontLinks.length, 2);
   assert.ok(fontLinks.every((link) => link.includes('rel="preload"') || link.includes('media="print"')));
 });
+
+test("humans.txt credits contributors and is discoverable from HTML", () => {
+  const humans = readFileSync(read("public/humans.txt"), "utf8");
+  for (const section of ["TEAM", "SITE", "TECHNOLOGY"]) {
+    assert.ok(humans.includes(`/* ${section} */`));
+  }
+  assert.ok(humans.includes("https://github.com/TheVicky1/Hema"));
+  const html = readFileSync(read("index.html"), "utf8");
+  assert.match(html, /<link\s+rel="author"\s+type="text\/plain"\s+href="\/humans\.txt"/);
+});
