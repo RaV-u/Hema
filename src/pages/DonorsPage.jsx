@@ -15,6 +15,7 @@ import WaveBackground from "../components/WaveBackground";
 import { compatibleHintFor, isCompatibleDonor } from "../utils/compatibility";
 import { isSearchFocusShortcut, isTypingTarget, handleSearchEscape } from "../utils/searchShortcut";
 import { countAvailableByGroup } from "../utils/donorCounts";
+import { donorBatch, nextDonorBatch, DONOR_BATCH_SIZE } from "../utils/donorPagination.js";
 import { buildDonorsPageSchema, injectJsonLd } from "../utils/structuredData";
 import { buildDonorsPageMeta, donorsRobotsContent, applyRobotsMeta } from "../utils/donorsMeta";
 
@@ -107,6 +108,14 @@ export default function DonorsPage() {
         .sort(SORT_COMPARATORS[sortBy]),
     [donors, selectedGroup, includeCompatible, cityQuery, showAvailOnly, showRequestedOnly, showSavedOnly, savedIds, sortBy]
   );
+
+  // Reset synchronously when any filter or sort changes; no stale expanded grid.
+  const filterKey = JSON.stringify([selectedGroup, cityQuery, showAvailOnly, showRequestedOnly, showSavedOnly, includeCompatible, sortBy]);
+  const [pagination, setPagination] = useState(() => ({ filterKey, limit: DONOR_BATCH_SIZE }));
+  const batch = donorBatch(filtered, pagination, filterKey);
+  if (pagination.filterKey !== filterKey) {
+    setPagination({ filterKey, limit: DONOR_BATCH_SIZE });
+  }
 
   // Live count of available donors per blood group, shown on each type pill.
   const availableByGroup = useMemo(() => countAvailableByGroup(donors, BLOOD_GROUPS), [donors]);
@@ -400,7 +409,7 @@ export default function DonorsPage() {
           {/* Results info */}
           <div className="results-bar" style={{ marginTop: "14px" }}>
             <p className="results-text">
-              Showing <strong>{filtered.length}</strong> of {donors.length} donors
+              Showing <strong>{batch.items.length}</strong> of {filtered.length} matching donors ({donors.length} total)
               {selectedGroup !== "All" && <> · Blood type <strong>{selectedGroup}</strong>{includeCompatible && <> (incl. compatible)</>}</>}
               {cityQuery && <> · City contains <strong>"{cityQuery}"</strong></>}
               {showAvailOnly && <> · <strong>Available only</strong></>}
@@ -485,7 +494,7 @@ export default function DonorsPage() {
                 </div>
               </div>
             ) : (
-              filtered.map((donor, i) => (
+              batch.items.map((donor, i) => (
                 <DonorCard
                   key={donor.id}
                   donor={donor}
@@ -499,6 +508,14 @@ export default function DonorsPage() {
               ))
             )}
           </div>
+          {!loading && batch.remaining > 0 && (
+            <div className="empty-state-actions" style={{ marginTop: 24, justifyContent: "center" }}>
+              <button type="button" className="btn btn-secondary"
+                onClick={() => setPagination(previous => nextDonorBatch(previous, filterKey))}>
+                Show More Donors ({batch.remaining} remaining)
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
