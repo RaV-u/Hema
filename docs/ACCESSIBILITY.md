@@ -60,7 +60,7 @@ Contributor expectation: any new modal follows the same pattern - `role="dialog"
 }
 ```
 
-> Note: no `prefers-reduced-motion` rule exists yet in `src/index.css` or [`src/App.css`](../src/App.css). Add the rule above, or a scoped equivalent, when touching animations, so the documented standard becomes the shipped behavior.
+The global rule is implemented in `src/index.css`. It also disables smooth scrolling defined in CSS; JavaScript-triggered motion should independently respect the same user preference.
 
 ---
 
