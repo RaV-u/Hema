@@ -4,7 +4,7 @@ import { AlertCircle, PhoneCall } from "lucide-react";
 // Patient-safety note for acute situations: HEMA is a community coordination
 // prototype, so life-threatening emergencies belong with local emergency
 // services first (#146).
-export default function EmergencyBanner() {
+function EmergencyBanner() {
   return (
     <div className="emergency-banner" role="note" aria-label="Emergency guidance">
       <AlertCircle size={16} className="emergency-banner-icon" aria-hidden="true" />
@@ -20,3 +20,5 @@ export default function EmergencyBanner() {
     </div>
   );
 }
+
+export default React.memo(EmergencyBanner);
