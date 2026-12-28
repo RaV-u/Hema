@@ -49,10 +49,26 @@ export function translate(locale, key) {
  * Guards against a missing document so it is safe in SSR and Node test environments.
  * Returns the resolved locale.
  */
+
+const OG_LOCALE_MAP = {
+  en: "en_US",
+  hi: "hi_IN",
+  es: "es_ES",
+};
+
 export function applyDocumentLang(locale, doc = typeof document !== "undefined" ? document : null) {
   const resolved = resolveLocale(locale);
+  
   if (doc?.documentElement) {
     doc.documentElement.lang = resolved;
+  }
+
+  const ogLocale = typeof doc?.querySelector === "function"
+    ? doc.querySelector('meta[property="og:locale"]')
+    : null;
+
+  if (ogLocale) {
+    ogLocale.setAttribute("content", OG_LOCALE_MAP[resolved] ?? OG_LOCALE_MAP.en);
   }
   return resolved;
 }

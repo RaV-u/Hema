@@ -40,3 +40,46 @@ test('applyDocumentLang is safe when document is unavailable', () => {
   assert.equal(applyDocumentLang('hi', null), 'hi');
   assert.doesNotThrow(() => applyDocumentLang('es'));
 });
+
+test('applyDocumentLang syncs og:locale when present in doc', () => {
+  const meta = {
+    attributes: {},
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    },
+    getAttribute(name) {
+      return this.attributes[name];
+    },
+  };
+
+  const doc = {
+    documentElement: { lang: 'en' },
+    querySelector(selector) {
+      return selector === 'meta[property="og:locale"]' ? meta : null;
+    },
+  };
+
+  const expected = {
+    en: 'en_US',
+    hi: 'hi_IN',
+    es: 'es_ES',
+  };
+
+  for (const [locale, ogLocale] of Object.entries(expected)) {
+    assert.equal(applyDocumentLang(locale, doc), locale);
+    assert.equal(doc.documentElement.lang, locale);
+    assert.equal(meta.getAttribute('content'), ogLocale);
+  }
+});
+
+test('applyDocumentLang does not fail when og:locale meta is missing', () => {
+  const doc = {
+    documentElement: { lang: 'en' },
+    querySelector() {
+      return null;
+    },
+  };
+
+  assert.doesNotThrow(() => applyDocumentLang('es', doc));
+  assert.equal(doc.documentElement.lang, 'es');
+});

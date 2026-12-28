@@ -26,6 +26,17 @@ test("social previews include image descriptions and the default locale", () => 
   }
 });
 
+test("social previews include alternate locales for supported languages", () => {
+  const html = readFileSync(read("index.html"), "utf8");
+  for (const locale of ["hi_IN", "es_ES"]) {
+    assert.match(
+      html,
+      new RegExp(`<meta\\s+property="og:locale:alternate"\\s+content="${locale}"`),
+      `index.html is missing og:locale:alternate for ${locale}`
+    );
+  }
+});
+
 test("public/robots.txt allows crawlers and points to the sitemap on the canonical origin", () => {
   assert.ok(existsSync(read("public/robots.txt")), "public/robots.txt is missing");
   const robots = readFileSync(read("public/robots.txt"), "utf8");
