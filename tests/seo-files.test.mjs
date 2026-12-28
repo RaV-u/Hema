@@ -37,6 +37,28 @@ test("public/robots.txt allows crawlers and points to the sitemap on the canonic
   );
 });
 
+test("public/opensearch.xml searches donors by city and is linked in index.html", () => {
+  assert.ok(existsSync(read("public/opensearch.xml")), "public/opensearch.xml is missing");
+  const xml = readFileSync(read("public/opensearch.xml"), "utf8");
+  const origin = canonicalOrigin();
+  assert.match(xml, /<OpenSearchDescription xmlns="http:\/\/a9\.com\/-\/spec\/opensearch\/1\.1\/">/);
+  assert.match(xml, /<ShortName>HEMA<\/ShortName>/);
+  assert.match(xml, /<Description>[^<]+<\/Description>/);
+  assert.match(xml, /<InputEncoding>UTF-8<\/InputEncoding>/);
+  assert.ok(xml.includes(`>${origin}/hema-logo.png</Image>`), "Image does not use the canonical origin");
+  assert.ok(
+    xml.includes(`template="${origin}/donors?city={searchTerms}"`),
+    "Url template does not search donors on the canonical origin"
+  );
+
+  const html = readFileSync(read("index.html"), "utf8");
+  const link = html.match(/<link\s+rel="search"[^>]*>/)?.[0];
+  assert.ok(link, "index.html has no search link");
+  assert.match(link, /type="application\/opensearchdescription\+xml"/);
+  assert.match(link, /title="HEMA Blood Donor Search"/);
+  assert.match(link, /href="\/opensearch\.xml"/);
+});
+
 test("index.html includes resource hints for the donor data origin", () => {
   const html = readFileSync(read("index.html"), "utf8");
   const context = readFileSync(read("src/context/DonorContext.jsx"), "utf8");
