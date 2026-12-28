@@ -21,11 +21,11 @@ Our phased engineering roadmap outlines the trajectory from demonstration protot
 - [ ] OpenStreetMap and Nominatim city coordinate integration.
 - [ ] Geolocation permission toggle with privacy-preserving coordinate truncation (~1 km).
 
-### Phase 3: Emergency Dispatch & Social Outreach (Upcoming)
-- [ ] Native Web Share API integration for one-click WhatsApp and Twitter mobilization.
+### Phase 3: Emergency Dispatch & Social Outreach (In Progress)
+- [x] Native Web Share API integration for one-click WhatsApp and X/Twitter mobilization.
 - [ ] RFC 5545 `.ics` iCalendar 56-day replenishment reminder generation.
-- [ ] Web Audio API synthetic confirmation chimes and mobile haptic pulses.
-- [ ] Progressive Web App (PWA) manifest and offline directory caching.
+- [x] Web Audio API synthetic confirmation chimes and mobile haptic pulses.
+- [x] Progressive Web App (PWA) manifest, app shortcuts, and offline shell caching.
 
 ### Phase 4: Healthcare Partner & Hospital Portal (Future)
 - [ ] Verified hospital and certified blood bank administrative dashboards.

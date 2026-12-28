@@ -18,6 +18,14 @@
    - Per-blood-group availability counts are memoized with `useMemo` on `DonorsPage`.
 5. **Reduced-Motion Support:**
    - Toast progress bars (`src/App.css`) and `StatsBar` count-ups respect `prefers-reduced-motion: reduce`.
+6. **Vendor Chunk Splitting (`vite.config.js`):**
+   - `build.rollupOptions.output.manualChunks` isolates `react-vendor` and `icons` into long-term cacheable bundles, keeping the main app entry chunk (`index-*.js`) around ~21 kB.
+7. **Route Chunk Prefetching (`src/utils/routePrefetch.js`):**
+   - Hovering or focusing links in `Navbar` and `Footer` prefetches lazy route chunks once (skipping when `navigator.connection?.saveData` is enabled).
+8. **Component Memoization (`DonorCard.jsx`, `SkeletonCard.jsx`, `DonorContext.jsx`):**
+   - `React.memo` combined with ref-stabilized context callbacks and pre-allocated card styles avoids redundant card re-renders during filtering.
+9. **CSS Containment & Non-Blocking Fonts (`src/App.css`, `index.html`):**
+   - `content-visibility: auto` on `.donor-card` / `.faq-item` (reset in `@media print`), `contain: layout style` on `.wave-bg`, and non-render-blocking `preload` + `media="print"` Inter font loading.
 
 ---
 

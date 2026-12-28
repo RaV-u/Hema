@@ -19,7 +19,7 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
 <!-- CONTRIBUTORS-START -->
 <div align="center">
 
-[![Contributors Count](https://img.shields.io/badge/Contributors-27-E11D48?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheVicky1/Hema/graphs/contributors)
+[![Contributors Count](https://img.shields.io/badge/Contributors-29-E11D48?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheVicky1/Hema/graphs/contributors)
 
 <table>
   <tbody>
@@ -57,67 +57,15 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/biplabmahato">
-          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
-          <sub><b>@biplabmahato</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/kashyapbhesdadia">
-          <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
-          <sub><b>@kashyapbhesdadia</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/TariQMah">
-          <img src="https://avatars.githubusercontent.com/u/21140774?v=4&s=128" width="64px;" alt="@TariQMah" style="border-radius: 50%;" /><br />
-          <sub><b>@TariQMah</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/agenticsymphony-tech">
-          <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
-          <sub><b>@agenticsymphony-tech</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/amanjain31">
-          <img src="https://avatars.githubusercontent.com/u/282011664?v=4&s=128" width="64px;" alt="@amanjain31" style="border-radius: 50%;" /><br />
-          <sub><b>@amanjain31</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/crisrocha24">
-          <img src="https://avatars.githubusercontent.com/u/226925984?v=4&s=128" width="64px;" alt="@crisrocha24" style="border-radius: 50%;" /><br />
-          <sub><b>@crisrocha24</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/kalidatuna">
-          <img src="https://avatars.githubusercontent.com/u/216437718?v=4&s=128" width="64px;" alt="@kalidatuna" style="border-radius: 50%;" /><br />
-          <sub><b>@kalidatuna</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
         <a href="https://github.com/flaviomartil">
           <img src="https://avatars.githubusercontent.com/u/60192455?v=4&s=128" width="64px;" alt="@flaviomartil" style="border-radius: 50%;" /><br />
           <sub><b>@flaviomartil</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/gopalrajlohiya11-ui">
-          <img src="https://avatars.githubusercontent.com/u/251212121?v=4&s=128" width="64px;" alt="@gopalrajlohiya11-ui" style="border-radius: 50%;" /><br />
-          <sub><b>@gopalrajlohiya11-ui</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/CodedStars-hub">
-          <img src="https://avatars.githubusercontent.com/u/263659101?v=4&s=128" width="64px;" alt="@CodedStars-hub" style="border-radius: 50%;" /><br />
-          <sub><b>@CodedStars-hub</b></sub>
+        <a href="https://github.com/Aaditya1305">
+          <img src="https://avatars.githubusercontent.com/u/165294799?v=4&s=128" width="64px;" alt="@Aaditya1305" style="border-radius: 50%;" /><br />
+          <sub><b>@Aaditya1305</b></sub>
         </a>
       </td>
       <td align="center">
@@ -129,61 +77,41 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/sahifmohammad12">
-          <img src="https://avatars.githubusercontent.com/u/182067522?v=4&s=128" width="64px;" alt="@sahifmohammad12" style="border-radius: 50%;" /><br />
-          <sub><b>@sahifmohammad12</b></sub>
+        <a href="https://github.com/agenticsymphony-tech">
+          <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
+          <sub><b>@agenticsymphony-tech</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/pavan26r">
-          <img src="https://avatars.githubusercontent.com/u/214843951?v=4&s=128" width="64px;" alt="@pavan26r" style="border-radius: 50%;" /><br />
-          <sub><b>@pavan26r</b></sub>
+        <a href="https://github.com/victorhobdev">
+          <img src="https://avatars.githubusercontent.com/u/214196026?v=4&s=128" width="64px;" alt="@victorhobdev" style="border-radius: 50%;" /><br />
+          <sub><b>@victorhobdev</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/rishav-raj-genx">
-          <img src="https://avatars.githubusercontent.com/u/258543216?v=4&s=128" width="64px;" alt="@rishav-raj-genx" style="border-radius: 50%;" /><br />
-          <sub><b>@rishav-raj-genx</b></sub>
+        <a href="https://github.com/TariQMah">
+          <img src="https://avatars.githubusercontent.com/u/21140774?v=4&s=128" width="64px;" alt="@TariQMah" style="border-radius: 50%;" /><br />
+          <sub><b>@TariQMah</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/RupeshMaster">
-          <img src="https://avatars.githubusercontent.com/u/214674439?v=4&s=128" width="64px;" alt="@RupeshMaster" style="border-radius: 50%;" /><br />
-          <sub><b>@RupeshMaster</b></sub>
+        <a href="https://github.com/kashyapbhesdadia">
+          <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
+          <sub><b>@kashyapbhesdadia</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/sahil-dev28">
-          <img src="https://avatars.githubusercontent.com/u/264102740?v=4&s=128" width="64px;" alt="@sahil-dev28" style="border-radius: 50%;" /><br />
-          <sub><b>@sahil-dev28</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/shazeus">
-          <img src="https://avatars.githubusercontent.com/u/82624080?v=4&s=128" width="64px;" alt="@shazeus" style="border-radius: 50%;" /><br />
-          <sub><b>@shazeus</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/katyayni241">
-          <img src="https://avatars.githubusercontent.com/u/178149719?v=4&s=128" width="64px;" alt="@katyayni241" style="border-radius: 50%;" /><br />
-          <sub><b>@katyayni241</b></sub>
+        <a href="https://github.com/biplabmahato">
+          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
+          <sub><b>@biplabmahato</b></sub>
         </a>
       </td>
       <td align="center">
         <a href="https://github.com/ysaisathwik">
           <img src="https://avatars.githubusercontent.com/u/172462034?v=4&s=128" width="64px;" alt="@ysaisathwik" style="border-radius: 50%;" /><br />
           <sub><b>@ysaisathwik</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/victorhobdev">
-          <img src="https://avatars.githubusercontent.com/u/214196026?v=4&s=128" width="64px;" alt="@victorhobdev" style="border-radius: 50%;" /><br />
-          <sub><b>@victorhobdev</b></sub>
         </a>
       </td>
       <td align="center">
@@ -193,16 +121,102 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/Aaditya1305">
-          <img src="https://avatars.githubusercontent.com/u/165294799?v=4&s=128" width="64px;" alt="@Aaditya1305" style="border-radius: 50%;" /><br />
-          <sub><b>@Aaditya1305</b></sub>
+        <a href="https://github.com/katyayni241">
+          <img src="https://avatars.githubusercontent.com/u/178149719?v=4&s=128" width="64px;" alt="@katyayni241" style="border-radius: 50%;" /><br />
+          <sub><b>@katyayni241</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/shazeus">
+          <img src="https://avatars.githubusercontent.com/u/82624080?v=4&s=128" width="64px;" alt="@shazeus" style="border-radius: 50%;" /><br />
+          <sub><b>@shazeus</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/sahil-dev28">
+          <img src="https://avatars.githubusercontent.com/u/264102740?v=4&s=128" width="64px;" alt="@sahil-dev28" style="border-radius: 50%;" /><br />
+          <sub><b>@sahil-dev28</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/RupeshMaster">
+          <img src="https://avatars.githubusercontent.com/u/214674439?v=4&s=128" width="64px;" alt="@RupeshMaster" style="border-radius: 50%;" /><br />
+          <sub><b>@RupeshMaster</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/rishav-raj-genx">
+          <img src="https://avatars.githubusercontent.com/u/258543216?v=4&s=128" width="64px;" alt="@rishav-raj-genx" style="border-radius: 50%;" /><br />
+          <sub><b>@rishav-raj-genx</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/pavan26r">
+          <img src="https://avatars.githubusercontent.com/u/214843951?v=4&s=128" width="64px;" alt="@pavan26r" style="border-radius: 50%;" /><br />
+          <sub><b>@pavan26r</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/sahifmohammad12">
+          <img src="https://avatars.githubusercontent.com/u/182067522?v=4&s=128" width="64px;" alt="@sahifmohammad12" style="border-radius: 50%;" /><br />
+          <sub><b>@sahifmohammad12</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/CodedStars-hub">
+          <img src="https://avatars.githubusercontent.com/u/263659101?v=4&s=128" width="64px;" alt="@CodedStars-hub" style="border-radius: 50%;" /><br />
+          <sub><b>@CodedStars-hub</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/gopalrajlohiya11-ui">
+          <img src="https://avatars.githubusercontent.com/u/251212121?v=4&s=128" width="64px;" alt="@gopalrajlohiya11-ui" style="border-radius: 50%;" /><br />
+          <sub><b>@gopalrajlohiya11-ui</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/kalidatuna">
+          <img src="https://avatars.githubusercontent.com/u/216437718?v=4&s=128" width="64px;" alt="@kalidatuna" style="border-radius: 50%;" /><br />
+          <sub><b>@kalidatuna</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/crisrocha24">
+          <img src="https://avatars.githubusercontent.com/u/226925984?v=4&s=128" width="64px;" alt="@crisrocha24" style="border-radius: 50%;" /><br />
+          <sub><b>@crisrocha24</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/amanjain31">
+          <img src="https://avatars.githubusercontent.com/u/282011664?v=4&s=128" width="64px;" alt="@amanjain31" style="border-radius: 50%;" /><br />
+          <sub><b>@amanjain31</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/karabarez">
+          <img src="https://avatars.githubusercontent.com/u/189352668?v=4&s=128" width="64px;" alt="@karabarez" style="border-radius: 50%;" /><br />
+          <sub><b>@karabarez</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/epangar">
+          <img src="https://avatars.githubusercontent.com/u/27685802?v=4&s=128" width="64px;" alt="@epangar" style="border-radius: 50%;" /><br />
+          <sub><b>@epangar</b></sub>
         </a>
       </td>
     </tr>
   </tbody>
 </table>
 
-*A huge thank you to all 27 active contributors who have helped build the HEMA platform!*
+*A huge thank you to all 29 active contributors who have helped build the HEMA platform!*
 
 </div>
 <!-- CONTRIBUTORS-END -->
@@ -231,6 +245,8 @@ As community pull requests are reviewed, accepted, and merged into HEMA, contrib
 - **@pavan26r** ([@pavan26r](https://github.com/pavan26r)) - *Paused toast auto-dismissal on focus and added reduced-motion toast handling*
 - **@shazeus** ([@shazeus](https://github.com/shazeus)) - *Added unit tests for `useDebounce` timing and cleanup*
 - **@ysaisathwik** ([@ysaisathwik](https://github.com/ysaisathwik)) - *Added Reset Form action to BecomeDonorPage*
+- **@karabarez** ([@karabarez](https://github.com/karabarez)) - *Configured Vite vendor chunk splitting and added OpenSearch donor search autodiscovery*
+- **@epangar** ([@epangar](https://github.com/epangar)) - *Added Open Graph `og:locale:alternate` tags and synced `og:locale` with active language*
 - **@mamoun123121314** ([@mamoun123121314](https://github.com/mamoun123121314)) ([#80](https://github.com/TheVicky1/Hema/pull/80), [#81](https://github.com/TheVicky1/Hema/pull/81), [#82](https://github.com/TheVicky1/Hema/pull/82), [#83](https://github.com/TheVicky1/Hema/pull/83), [#85](https://github.com/TheVicky1/Hema/pull/85), [#90](https://github.com/TheVicky1/Hema/pull/90), [#91](https://github.com/TheVicky1/Hema/pull/91)) - *Implemented `/` search keyboard shortcut, accessible Back to Top button, Clipboard API Copy Info modal action, Footer GitHub & Wiki links, Beginner Git Cheatsheet, and FAQ updates*
 - **@biplabmahato** ([@biplabmahato](https://github.com/biplabmahato)) ([#92](https://github.com/TheVicky1/Hema/pull/92)) - *Persisted selected blood group filter in sessionStorage across navigation*
 - **@katyayni241** ([@katyayni241](https://github.com/katyayni241)) ([#55](https://github.com/TheVicky1/Hema/pull/55)) - *Implemented accessible city search clear button with automatic keyboard focus restoration*
@@ -238,7 +254,7 @@ As community pull requests are reviewed, accepted, and merged into HEMA, contrib
 - **@TariQMah** ([@TariQMah](https://github.com/TariQMah)) ([#76](https://github.com/TheVicky1/Hema/pull/76)) - *Implemented body scroll lock when DonorModal dialog is open*
 
 ### 📚 Documentation, Design System & Community Onboarding
-- **@RaV-u** ([@RaV-u](https://github.com/RaV-u)) ([#122](https://github.com/TheVicky1/Hema/pull/122), [#123](https://github.com/TheVicky1/Hema/pull/123), [#124](https://github.com/TheVicky1/Hema/pull/124)) - *Authored Light & OLED Dark Theming Architecture, Donor Form Validation, and ESLint 9 Code Style guides*
+- **@RaV-u** ([@RaV-u](https://github.com/RaV-u)) ([#122](https://github.com/TheVicky1/Hema/pull/122), [#123](https://github.com/TheVicky1/Hema/pull/123), [#124](https://github.com/TheVicky1/Hema/pull/124), [#316](https://github.com/TheVicky1/Hema/pull/316), [#317](https://github.com/TheVicky1/Hema/pull/317), [#318](https://github.com/TheVicky1/Hema/pull/318), [#320](https://github.com/TheVicky1/Hema/pull/320), [#321](https://github.com/TheVicky1/Hema/pull/321)) - *Authored Light & OLED Dark Theming, Validation, ESLint 9 guides, non-blocking fonts, PWA shortcuts, noindex filter meta, security headers, and dark-theme contrast rationale*
 - **@agenticsymphony-tech** ([@agenticsymphony-tech](https://github.com/agenticsymphony-tech)) ([#111](https://github.com/TheVicky1/Hema/pull/111)) - *Added Responsive Breakpoints and Media Query guide to docs/DESIGN_SYSTEM.md*
 - **@RupeshMaster** ([@RupeshMaster](https://github.com/RupeshMaster)) ([#78](https://github.com/TheVicky1/Hema/pull/78)) - *Fixed broken Contributors Hall of Fame relative link in docs/CONTRIBUTING-BEGINNERS.md*
 - **@crisrocha24** ([@crisrocha24](https://github.com/crisrocha24)) ([#87](https://github.com/TheVicky1/Hema/pull/87)) - *Added Available npm Scripts quick-reference table to README.md*

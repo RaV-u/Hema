@@ -191,7 +191,8 @@ flowchart LR
 | **i18n & Route Prefetching** | [`src/utils/translations.js`](src/utils/translations.js), [`src/utils/routePrefetch.js`](src/utils/routePrefetch.js) | [`src/utils/translations.test.mjs`](src/utils/translations.test.mjs), [`tests/route-prefetch.test.mjs`](tests/route-prefetch.test.mjs) |
 | **Search Shortcuts & Debounce** | [`src/utils/searchShortcut.js`](src/utils/searchShortcut.js), [`src/hooks/useDebounce.js`](src/hooks/useDebounce.js) | [`tests/search-shortcut-helpers.test.mjs`](tests/search-shortcut-helpers.test.mjs), [`tests/donors-search-shortcut.test.mjs`](tests/donors-search-shortcut.test.mjs), [`tests/use-debounce.test.mjs`](tests/use-debounce.test.mjs) |
 | **CSS Containment & Print** | [`src/App.css`](src/App.css) | [`tests/css-containment.test.mjs`](tests/css-containment.test.mjs) |
-| **SEO Files & Vercel Config** | [`vercel.json`](vercel.json), [`public/sitemap.xml`](public/sitemap.xml), [`public/robots.txt`](public/robots.txt) | [`tests/vercel-config.test.mjs`](tests/vercel-config.test.mjs), [`tests/seo-files.test.mjs`](tests/seo-files.test.mjs) |
+| **SEO Files, PWA & Security Config** | [`vercel.json`](vercel.json), [`public/manifest.json`](public/manifest.json), [`public/opensearch.xml`](public/opensearch.xml), [`public/sitemap.xml`](public/sitemap.xml), [`public/robots.txt`](public/robots.txt) | [`tests/vercel-config.test.mjs`](tests/vercel-config.test.mjs), [`tests/seo-files.test.mjs`](tests/seo-files.test.mjs), [`tests/pwa-manifest.test.mjs`](tests/pwa-manifest.test.mjs) |
+| **Build Chunking** | [`vite.config.js`](vite.config.js) | [`tests/vite-chunking.test.mjs`](tests/vite-chunking.test.mjs) |
 
 ---
 
@@ -215,7 +216,9 @@ Hema/
 ├── public/
 │   ├── hema-logo.png               # Raster emblem (256x256, apple-touch-icon & OG image)
 │   ├── hema-logo.svg               # Scalable vector emblem & favicon
-│   ├── manifest.json               # PWA web app manifest
+│   ├── .well-known/security.txt    # RFC 9116 vulnerability disclosure metadata
+│   ├── manifest.json               # PWA web app manifest with app shortcuts
+│   ├── opensearch.xml              # OpenSearch donor directory autodiscovery
 │   ├── robots.txt                  # Search crawler directives
 │   ├── sitemap.xml                 # Canonical route sitemap with <lastmod> dates
 │   └── sw.js                       # Service worker for offline shell caching
@@ -241,7 +244,7 @@ Hema/
 │   ├── App.jsx                     # Router shell, lazy routes, Suspense, RouteErrorBoundary, theme
 │   ├── index.css                   # Design tokens (Light & OLED Dark), typography, CSS reset
 │   └── main.jsx                    # React 19 mount point & production service worker registration
-├── tests/                          # 33 Node built-in unit & regression test suites
+├── tests/                          # 35 Node built-in unit & regression test suites
 ├── wiki/                           # 24-chapter GitHub Wiki documentation suite + Home/_Sidebar/_Footer
 ├── CONTRIBUTORS.md                 # Contributors Hall of Fame & recognition tiers
 ├── eslint.config.js                # ESLint 9 flat configuration
@@ -332,7 +335,7 @@ HEMA is built with care by an open-source community dedicated to saving lives th
 <!-- CONTRIBUTORS-START -->
 <div align="center">
 
-[![Contributors Count](https://img.shields.io/badge/Contributors-27-E11D48?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheVicky1/Hema/graphs/contributors)
+[![Contributors Count](https://img.shields.io/badge/Contributors-29-E11D48?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheVicky1/Hema/graphs/contributors)
 
 <table>
   <tbody>
@@ -370,67 +373,15 @@ HEMA is built with care by an open-source community dedicated to saving lives th
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/biplabmahato">
-          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
-          <sub><b>@biplabmahato</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/kashyapbhesdadia">
-          <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
-          <sub><b>@kashyapbhesdadia</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/TariQMah">
-          <img src="https://avatars.githubusercontent.com/u/21140774?v=4&s=128" width="64px;" alt="@TariQMah" style="border-radius: 50%;" /><br />
-          <sub><b>@TariQMah</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/agenticsymphony-tech">
-          <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
-          <sub><b>@agenticsymphony-tech</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/amanjain31">
-          <img src="https://avatars.githubusercontent.com/u/282011664?v=4&s=128" width="64px;" alt="@amanjain31" style="border-radius: 50%;" /><br />
-          <sub><b>@amanjain31</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/crisrocha24">
-          <img src="https://avatars.githubusercontent.com/u/226925984?v=4&s=128" width="64px;" alt="@crisrocha24" style="border-radius: 50%;" /><br />
-          <sub><b>@crisrocha24</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/kalidatuna">
-          <img src="https://avatars.githubusercontent.com/u/216437718?v=4&s=128" width="64px;" alt="@kalidatuna" style="border-radius: 50%;" /><br />
-          <sub><b>@kalidatuna</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
         <a href="https://github.com/flaviomartil">
           <img src="https://avatars.githubusercontent.com/u/60192455?v=4&s=128" width="64px;" alt="@flaviomartil" style="border-radius: 50%;" /><br />
           <sub><b>@flaviomartil</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/gopalrajlohiya11-ui">
-          <img src="https://avatars.githubusercontent.com/u/251212121?v=4&s=128" width="64px;" alt="@gopalrajlohiya11-ui" style="border-radius: 50%;" /><br />
-          <sub><b>@gopalrajlohiya11-ui</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/CodedStars-hub">
-          <img src="https://avatars.githubusercontent.com/u/263659101?v=4&s=128" width="64px;" alt="@CodedStars-hub" style="border-radius: 50%;" /><br />
-          <sub><b>@CodedStars-hub</b></sub>
+        <a href="https://github.com/Aaditya1305">
+          <img src="https://avatars.githubusercontent.com/u/165294799?v=4&s=128" width="64px;" alt="@Aaditya1305" style="border-radius: 50%;" /><br />
+          <sub><b>@Aaditya1305</b></sub>
         </a>
       </td>
       <td align="center">
@@ -442,61 +393,41 @@ HEMA is built with care by an open-source community dedicated to saving lives th
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/sahifmohammad12">
-          <img src="https://avatars.githubusercontent.com/u/182067522?v=4&s=128" width="64px;" alt="@sahifmohammad12" style="border-radius: 50%;" /><br />
-          <sub><b>@sahifmohammad12</b></sub>
+        <a href="https://github.com/agenticsymphony-tech">
+          <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
+          <sub><b>@agenticsymphony-tech</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/pavan26r">
-          <img src="https://avatars.githubusercontent.com/u/214843951?v=4&s=128" width="64px;" alt="@pavan26r" style="border-radius: 50%;" /><br />
-          <sub><b>@pavan26r</b></sub>
+        <a href="https://github.com/victorhobdev">
+          <img src="https://avatars.githubusercontent.com/u/214196026?v=4&s=128" width="64px;" alt="@victorhobdev" style="border-radius: 50%;" /><br />
+          <sub><b>@victorhobdev</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/rishav-raj-genx">
-          <img src="https://avatars.githubusercontent.com/u/258543216?v=4&s=128" width="64px;" alt="@rishav-raj-genx" style="border-radius: 50%;" /><br />
-          <sub><b>@rishav-raj-genx</b></sub>
+        <a href="https://github.com/TariQMah">
+          <img src="https://avatars.githubusercontent.com/u/21140774?v=4&s=128" width="64px;" alt="@TariQMah" style="border-radius: 50%;" /><br />
+          <sub><b>@TariQMah</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/RupeshMaster">
-          <img src="https://avatars.githubusercontent.com/u/214674439?v=4&s=128" width="64px;" alt="@RupeshMaster" style="border-radius: 50%;" /><br />
-          <sub><b>@RupeshMaster</b></sub>
+        <a href="https://github.com/kashyapbhesdadia">
+          <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
+          <sub><b>@kashyapbhesdadia</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/sahil-dev28">
-          <img src="https://avatars.githubusercontent.com/u/264102740?v=4&s=128" width="64px;" alt="@sahil-dev28" style="border-radius: 50%;" /><br />
-          <sub><b>@sahil-dev28</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/shazeus">
-          <img src="https://avatars.githubusercontent.com/u/82624080?v=4&s=128" width="64px;" alt="@shazeus" style="border-radius: 50%;" /><br />
-          <sub><b>@shazeus</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/katyayni241">
-          <img src="https://avatars.githubusercontent.com/u/178149719?v=4&s=128" width="64px;" alt="@katyayni241" style="border-radius: 50%;" /><br />
-          <sub><b>@katyayni241</b></sub>
+        <a href="https://github.com/biplabmahato">
+          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
+          <sub><b>@biplabmahato</b></sub>
         </a>
       </td>
       <td align="center">
         <a href="https://github.com/ysaisathwik">
           <img src="https://avatars.githubusercontent.com/u/172462034?v=4&s=128" width="64px;" alt="@ysaisathwik" style="border-radius: 50%;" /><br />
           <sub><b>@ysaisathwik</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/victorhobdev">
-          <img src="https://avatars.githubusercontent.com/u/214196026?v=4&s=128" width="64px;" alt="@victorhobdev" style="border-radius: 50%;" /><br />
-          <sub><b>@victorhobdev</b></sub>
         </a>
       </td>
       <td align="center">
@@ -506,16 +437,102 @@ HEMA is built with care by an open-source community dedicated to saving lives th
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/Aaditya1305">
-          <img src="https://avatars.githubusercontent.com/u/165294799?v=4&s=128" width="64px;" alt="@Aaditya1305" style="border-radius: 50%;" /><br />
-          <sub><b>@Aaditya1305</b></sub>
+        <a href="https://github.com/katyayni241">
+          <img src="https://avatars.githubusercontent.com/u/178149719?v=4&s=128" width="64px;" alt="@katyayni241" style="border-radius: 50%;" /><br />
+          <sub><b>@katyayni241</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/shazeus">
+          <img src="https://avatars.githubusercontent.com/u/82624080?v=4&s=128" width="64px;" alt="@shazeus" style="border-radius: 50%;" /><br />
+          <sub><b>@shazeus</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/sahil-dev28">
+          <img src="https://avatars.githubusercontent.com/u/264102740?v=4&s=128" width="64px;" alt="@sahil-dev28" style="border-radius: 50%;" /><br />
+          <sub><b>@sahil-dev28</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/RupeshMaster">
+          <img src="https://avatars.githubusercontent.com/u/214674439?v=4&s=128" width="64px;" alt="@RupeshMaster" style="border-radius: 50%;" /><br />
+          <sub><b>@RupeshMaster</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/rishav-raj-genx">
+          <img src="https://avatars.githubusercontent.com/u/258543216?v=4&s=128" width="64px;" alt="@rishav-raj-genx" style="border-radius: 50%;" /><br />
+          <sub><b>@rishav-raj-genx</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/pavan26r">
+          <img src="https://avatars.githubusercontent.com/u/214843951?v=4&s=128" width="64px;" alt="@pavan26r" style="border-radius: 50%;" /><br />
+          <sub><b>@pavan26r</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/sahifmohammad12">
+          <img src="https://avatars.githubusercontent.com/u/182067522?v=4&s=128" width="64px;" alt="@sahifmohammad12" style="border-radius: 50%;" /><br />
+          <sub><b>@sahifmohammad12</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/CodedStars-hub">
+          <img src="https://avatars.githubusercontent.com/u/263659101?v=4&s=128" width="64px;" alt="@CodedStars-hub" style="border-radius: 50%;" /><br />
+          <sub><b>@CodedStars-hub</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/gopalrajlohiya11-ui">
+          <img src="https://avatars.githubusercontent.com/u/251212121?v=4&s=128" width="64px;" alt="@gopalrajlohiya11-ui" style="border-radius: 50%;" /><br />
+          <sub><b>@gopalrajlohiya11-ui</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/kalidatuna">
+          <img src="https://avatars.githubusercontent.com/u/216437718?v=4&s=128" width="64px;" alt="@kalidatuna" style="border-radius: 50%;" /><br />
+          <sub><b>@kalidatuna</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/crisrocha24">
+          <img src="https://avatars.githubusercontent.com/u/226925984?v=4&s=128" width="64px;" alt="@crisrocha24" style="border-radius: 50%;" /><br />
+          <sub><b>@crisrocha24</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/amanjain31">
+          <img src="https://avatars.githubusercontent.com/u/282011664?v=4&s=128" width="64px;" alt="@amanjain31" style="border-radius: 50%;" /><br />
+          <sub><b>@amanjain31</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/karabarez">
+          <img src="https://avatars.githubusercontent.com/u/189352668?v=4&s=128" width="64px;" alt="@karabarez" style="border-radius: 50%;" /><br />
+          <sub><b>@karabarez</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/epangar">
+          <img src="https://avatars.githubusercontent.com/u/27685802?v=4&s=128" width="64px;" alt="@epangar" style="border-radius: 50%;" /><br />
+          <sub><b>@epangar</b></sub>
         </a>
       </td>
     </tr>
   </tbody>
 </table>
 
-*A huge thank you to all 27 active contributors who have helped build the HEMA platform!*
+*A huge thank you to all 29 active contributors who have helped build the HEMA platform!*
 
 </div>
 <!-- CONTRIBUTORS-END -->
