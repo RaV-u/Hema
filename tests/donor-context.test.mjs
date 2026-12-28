@@ -7,6 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
+import { DONOR_CACHE_KEY, DONOR_CACHE_TTL_MS } from "../src/utils/donorCache.js";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -267,5 +268,36 @@ test("retryFetch reloads donors after a failed fetch", async () => {
   assert.equal(app.donors().length, 1);
   assert.equal(app.donors()[0].name, "Leanne Graham");
   app.unmount();
+  sessionStorage.clear();
   globalThis.fetch = originalFetch;
+});
+
+test("a fresh demo cache skips fetch; retry bypasses cache and expired data falls back to the network", async () => {
+  const originalFetch = globalThis.fetch;
+  let app;
+  try {
+    const previous = { id: 99, name: "Cached", city: "Demo", phone: "0", email: "cached@example.com",
+      company: "Demo", bloodGroup: "O+", available: true, requested: false, donationCount: 1, lastDonated: "1 month ago" };
+    sessionStorage.setItem(DONOR_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), donors: [previous] }));
+    let calls = 0;
+    globalThis.fetch = async () => { calls++; return { ok: true, status: 200, json: async () => apiUsers }; };
+    app = await mount();
+    assert.equal(calls, 0);
+    assert.equal(app.ctx.current.loading, false);
+    assert.equal(app.donors()[0].name, "Cached");
+    app.ctx.current.retryFetch();
+    await flushTasks();
+    assert.equal(calls, 1);
+    assert.equal(app.donors()[0].name, "Leanne Graham");
+    app.unmount();
+    app = null;
+    sessionStorage.setItem(DONOR_CACHE_KEY, JSON.stringify({ savedAt: Date.now() - DONOR_CACHE_TTL_MS, donors: [previous] }));
+    app = await mount();
+    assert.equal(calls, 2);
+    assert.equal(app.donors()[0].name, "Leanne Graham");
+  } finally {
+    app?.unmount();
+    sessionStorage.clear();
+    globalThis.fetch = originalFetch;
+  }
 });
