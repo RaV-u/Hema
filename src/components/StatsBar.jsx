@@ -48,7 +48,7 @@ function AnimatedNumber({ value }) {
   return reduced || typeof value !== "number" ? value : display;
 }
 
-export default function StatsBar({ total, available, bloodGroups }) {
+function StatsBar({ total, available, bloodGroups }) {
   return (
     <div className="stats-grid">
       <div className="stat-card">
@@ -75,3 +75,5 @@ export default function StatsBar({ total, available, bloodGroups }) {
     </div>
   );
 }
+
+export default React.memo(StatsBar);
