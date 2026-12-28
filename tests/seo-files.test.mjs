@@ -125,3 +125,9 @@ test("Inter loads without a render-blocking stylesheet and has a no-script fallb
   assert.equal(fontLinks.length, 2);
   assert.ok(fontLinks.every((link) => link.includes('rel="preload"') || link.includes('media="print"')));
 });
+
+test("unused Vite and React scaffold SVGs are not shipped", () => {
+  for (const path of ["public/vite.svg", "src/assets/react.svg"]) {
+    assert.equal(existsSync(read(path)), false, `${path} is an unused scaffold asset`);
+  }
+});
