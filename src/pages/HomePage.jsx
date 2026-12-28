@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { Link } from "react-router-dom";
@@ -32,8 +32,11 @@ const steps = [
 
 export default function HomePage() {
   const { donors, loading } = useDonors();
-  const available = donors.filter((d) => d.available).length;
-  const bloodGroups = [...new Set(donors.map((d) => d.bloodGroup))].length;
+  // StatsBar receives scalar props; memoize the actual derivation here.
+  const { available, bloodGroups } = useMemo(() => ({
+    available: donors.filter((d) => d.available).length,
+    bloodGroups: new Set(donors.map((d) => d.bloodGroup)).size,
+  }), [donors]);
 
   useDocumentTitle("Home | HEMA - Blood Donor Finder", "Find blood donors near you instantly. Filter verified donors by blood type and city and send a request in one click.");
   useCanonicalUrl("/");
