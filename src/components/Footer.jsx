@@ -33,7 +33,7 @@ const COLS = [
   },
 ];
 
-export default function Footer() {
+function Footer() {
   const year = new Date().getFullYear();
 
   return (
@@ -100,3 +100,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+export default React.memo(Footer);
