@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Offline | HEMA</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 2rem 1rem; line-height: 1.6; }
+    main { max-width: 34rem; margin: auto; }
+    button { font: inherit; padding: .65rem 1.2rem; cursor: pointer; }
+    button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>You're offline</h1>
+    <p>The HEMA donor directory is unavailable. Reconnect to the internet and retry.</p>
+    <h2>Need emergency help?</h2>
+    <p>HEMA is a community coordination prototype, not an emergency service. For a life-threatening emergency, call your local emergency services immediately.</p>
+    <ul>
+      <li>India: 112 (national emergency number); 108 in areas with the 108 ambulance service.</li>
+      <li>European Union: 112.</li>
+      <li>United States: 911.</li>
+    </ul>
+    <!-- India: https://www.incredibleindia.gov.in/en/emergency and https://nhm.uk.gov.in/service/108-emergency/
+         EU: https://digital-strategy.ec.europa.eu/en/policies/112
+         US: https://www.911.gov/calling-911/ -->
+    <p>For blood availability, contact your hospital's blood bank directly. Do not wait for this website in an emergency.</p>
+    <button type="button" id="retry">Retry connection</button>
+  </main>
+  <script>document.getElementById('retry').addEventListener('click', () => location.reload());</script>
+</body>
+</html>
