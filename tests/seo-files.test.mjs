@@ -69,7 +69,7 @@ test("public/sitemap.xml lists every public route on the canonical origin", () =
 
 test("security.txt provides the disclosure policy and valid required fields", () => {
   const file = readFileSync(read("public/.well-known/security.txt"), "utf8");
-  const fields = file.trim().split("\n").map((line) => line.split(/: (.*)/s).slice(0, 2));
+  const fields = file.trim().split(/\r?\n/).map((line) => line.split(/: (.*)/s).slice(0, 2));
   assert.equal(new Set(fields.map(([key]) => key)).size, fields.length);
   const values = Object.fromEntries(fields);
   assert.match(values.Contact, /^https:\/\/github\.com\/TheVicky1\/Hema\/blob\/main\/docs\/SECURITY\.md#reporting-a-vulnerability$/);
