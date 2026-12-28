@@ -102,3 +102,15 @@ test("security.txt provides the disclosure policy and valid required fields", ()
   assert.match(values.Expires, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
   assert.ok(Number.isFinite(Date.parse(values.Expires)));
 });
+test("Inter loads without a render-blocking stylesheet and has a no-script fallback", () => {
+  const html = readFileSync(read("index.html"), "utf8");
+  const fontUrl = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap";
+  assert.ok(html.includes(`<link rel="preload" as="style" href="${fontUrl}"`));
+  assert.ok(html.includes(`<link rel="stylesheet" href="${fontUrl}" media="print" onload="this.media='all'"`));
+  const fallback = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
+  assert.ok(fallback?.includes(`<link rel="stylesheet" href="${fontUrl}"`));
+  const activeHead = html.replace(/<noscript>[\s\S]*?<\/noscript>/g, "");
+  const fontLinks = [...activeHead.matchAll(/<link\b[^>]*fonts\.googleapis\.com\/css2[^>]*>/g)].map(([link]) => link);
+  assert.equal(fontLinks.length, 2);
+  assert.ok(fontLinks.every((link) => link.includes('rel="preload"') || link.includes('media="print"')));
+});
