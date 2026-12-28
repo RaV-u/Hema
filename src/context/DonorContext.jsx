@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useRef, useMemo } from "react"
 import { addToast } from "../utils/toast";
 import { playSuccessChime } from "../utils/feedback";
 import { DonorContext } from "./context";
+import { readDonorCache, writeDonorCache, clearDonorCache } from "../utils/donorCache.js";
 
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const SAVED_DONORS_KEY = "hema-saved-donors";
@@ -16,8 +17,9 @@ function readSavedIds() {
 }
 
 export function DonorProvider({ children }) {
-  const [donors, setDonors] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [initialCache] = useState(readDonorCache);
+  const [donors, setDonors] = useState(() => initialCache ?? []);
+  const [loading, setLoading] = useState(() => initialCache === null);
   const [error, setError] = useState(null);
   const [savedIds, setSavedIds] = useState(readSavedIds);
 
@@ -54,7 +56,7 @@ export function DonorProvider({ children }) {
         return r.json();
       })
       .then((data) => {
-        console.error("DEBUG data", Array.isArray(data), data && data.length);
+        if (controller.signal.aborted) return;
         const mapped = data.map((u) => ({
           id: u.id,
           name: u.name,
@@ -68,6 +70,7 @@ export function DonorProvider({ children }) {
           donationCount: Math.floor(Math.random() * 15) + 1,
           lastDonated: `${Math.floor(Math.random() * 11) + 1} months ago`,
         }));
+        writeDonorCache(mapped);
         setDonors(mapped);
         setLoading(false);
         const avail = mapped.filter((d) => d.available).length;
@@ -76,8 +79,7 @@ export function DonorProvider({ children }) {
         }, 700);
       })
       .catch((e) => {
-        console.error("DEBUG catch", e && e.name, e && e.message);
-        if (e.name === "AbortError") return;
+        if (controller.signal.aborted || e.name === "AbortError") return;
         setError(e);
         setLoading(false);
         addToast({ type: "error", title: "Failed to load donors", message: "Check your connection and try again.", duration: 6000 });
@@ -85,17 +87,20 @@ export function DonorProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    const controller = new AbortController();
-    controllerRef.current = controller;
-    startFetch(controller);
-    // Abort whatever is still running if the provider unmounts.
-    return () => controller.abort();
-  }, [startFetch]);
+    if (initialCache === null) {
+      const controller = new AbortController();
+      controllerRef.current = controller;
+      startFetch(controller);
+    }
+    // Abort the latest attempt, including a manual retry, on unmount.
+    return () => controllerRef.current?.abort();
+  }, [initialCache, startFetch]);
 
   const retryFetch = useCallback(() => {
     // A double-click while a request is in flight re-enters the same guarded
     // path: the previous attempt is aborted before the new one starts.
     controllerRef.current?.abort();
+    clearDonorCache();
     const controller = new AbortController();
     controllerRef.current = controller;
     setLoading(true);
