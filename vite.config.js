@@ -5,6 +5,18 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep rarely changing dependencies out of the app chunk, so returning
+        // visitors can reuse them after an app update.
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-dom/client', 'react-router-dom'],
+          icons: ['lucide-react'],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     {
