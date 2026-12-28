@@ -24,7 +24,7 @@ export default defineConfig({
       apply: 'build',
       enforce: 'post',
       generateBundle(_, bundle) {
-        const files = ['/index.html', '/manifest.json', '/hema-logo.png', '/hema-logo.svg']
+        const files = ['/index.html', '/manifest.json', '/hema-logo.png', '/hema-logo.svg', '/offline.html']
         for (const name of Object.keys(bundle)) {
           if (name.startsWith('assets/')) files.push('/' + name)
         }
