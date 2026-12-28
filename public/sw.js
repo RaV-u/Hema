@@ -25,7 +25,14 @@ self.addEventListener('fetch', event => {
 
   // Keep directory requests and user data out of Cache Storage.
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('/index.html', { cacheName })))
+    event.respondWith(fetch(request).catch(async () => {
+      const shell = await caches.match('/index.html', { cacheName })
+      if (shell) return shell
+      const fallback = await caches.match('/offline.html', { cacheName })
+      return fallback || new Response('Offline. For a life-threatening emergency, call local emergency services immediately.', {
+        status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      })
+    }))
   } else if (files.has(url.pathname) && !url.search) {
     event.respondWith(caches.match(url.pathname, { cacheName }).then(hit => hit || fetch(request)))
   }
