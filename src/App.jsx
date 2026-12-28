@@ -2,6 +2,7 @@ import React, { Component, useState, useEffect, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./index.css";
 import "./App.css";
+import { applyThemeColor } from "./utils/themeColor.js";
 
 import { DonorProvider } from "./context/DonorContext";
 import { useDonors } from "./context/useDonors";
@@ -100,6 +101,7 @@ export default function App() {
   });
 
   useEffect(() => {
+    applyThemeColor(darkMode);
     try {
       document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "light");
       localStorage.setItem("hema-user-theme", darkMode ? "dark" : "light");
